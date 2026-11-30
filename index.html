@@ -30,8 +30,7 @@ button{font:inherit;color:inherit}
 nav{position:sticky;top:0;z-index:30;background:rgba(250,247,241,.86);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
 nav.stuck{border-color:var(--line)}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;max-width:1480px}
-.brand{display:block}
-.brand img{height:30px;width:auto}
+.brand{font-weight:700;font-size:19px;letter-spacing:-.045em;text-decoration:none;color:var(--ink)}
 nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;font-size:14px;color:var(--muted)}
 nav ul a{text-decoration:none;padding:6px 0;position:relative;transition:color .2s}
 nav ul a:hover,nav ul a.on{color:var(--ink)}
@@ -40,9 +39,8 @@ nav ul a.on::after{content:"";position:absolute;left:50%;bottom:-3px;width:4px;h
 /* hero */
 .hero{position:relative;isolation:isolate;display:grid;align-items:center;min-height:calc(100vh - 64px);min-height:calc(100dvh - 64px);padding:40px 0;background:var(--paper);overflow:hidden}
 .hero-layout{width:min(1480px,calc(100% - 96px));margin:0 auto}
-.hero-content{width:60%;max-width:800px;text-align:center}
-.wordmark{display:block;width:min(520px,82%);margin:0 auto 6px}
-.wordmark img{width:100%;height:auto}
+.hero-content{width:55%;max-width:780px;text-align:center}
+.wordmark{display:block;font-weight:700;font-size:clamp(54px,6.4vw,92px);line-height:1;letter-spacing:-.06em;color:var(--ink);margin:0 auto 22px}
 .title{display:block;font-size:clamp(22px,2.1vw,31px);line-height:1.34;font-weight:600;letter-spacing:-.03em;margin:0}
 .title .accent{color:#4a40e0}
 .authors{margin-top:44px;font-size:14px;font-weight:500;line-height:1.7;display:flex;flex-direction:column;gap:10px}
@@ -52,8 +50,8 @@ sup{font-size:.66em;color:#4a40e0;margin-left:2px}
 .notes,.affil{display:flex;flex-wrap:wrap;justify-content:center;color:#5a546c}
 .notes{gap:4px 24px;font-size:11.5px;margin-top:14px}
 .affil{gap:5px 26px;font-size:12.5px;margin-top:12px}
-.logos{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:20px 38px;margin-top:48px}
-.logos img{height:var(--h,36px);width:auto}
+.logos{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:18px 30px;margin-top:48px}
+.logos img{height:calc(var(--h,36px)*.86);width:auto}
 .btns{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;margin-top:56px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:11px;min-height:54px;min-width:128px;padding:12px 24px;border-radius:999px;font-weight:600;font-size:14.5px;text-decoration:none;color:#fff;transition:transform .2s,box-shadow .2s;white-space:nowrap}
 .btn svg{width:21px;height:21px;flex:none}
@@ -61,24 +59,55 @@ sup{font-size:.66em;color:#4a40e0;margin-left:2px}
 .btn:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(42,47,42,.16)}
 .btn[aria-disabled=true]{pointer-events:none}
 .btn em{font-style:normal;font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.62}
-.scene{position:absolute;inset:0 0 0 auto;width:50%;z-index:-1;overflow:hidden}
-.wall{position:absolute;inset:-22% -14% -22% 4%;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;transform:rotate(9deg)}
-.wcol{display:flex;flex-direction:column;gap:18px;animation:drift 70s linear infinite;will-change:transform}
-.wcol:nth-child(2){animation-duration:92s;animation-direction:reverse}
-.wcol:nth-child(3){animation-duration:80s}
-.wcol img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:18px;box-shadow:0 18px 40px -22px rgba(28,26,36,.45)}
-@keyframes drift{from{transform:translateY(0)}to{transform:translateY(calc(-50% - 9px))}}
-.scene::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#faf7f1 0%,rgba(250,247,241,.92) 9%,rgba(250,247,241,.6) 24%,rgba(250,247,241,.18) 42%,transparent 60%),linear-gradient(180deg,rgba(250,247,241,.85) 0%,transparent 14%,transparent 86%,rgba(250,247,241,.9) 100%)}
-@media (prefers-reduced-motion:reduce){.wcol{animation:none}}
+.scene{position:absolute;inset:0 0 0 auto;width:45%;display:grid;place-items:center;padding:28px 48px 28px 0}
+.mstage{width:min(600px,100%);display:flex;flex-direction:column;gap:0;text-align:left}
+.mrow1{display:grid;grid-template-columns:minmax(0,.86fr) 34px minmax(0,1.14fr);align-items:center}
+.mc{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 24px 50px -34px rgba(28,26,36,.45)}
+.mlabel{font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mframe{position:relative;aspect-ratio:16/10;border-radius:10px;overflow:hidden;background:#000}
+.mframe img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
+.mframe img.on{opacity:1}
+.mbox{position:absolute;border:2px solid #ffc94d;border-radius:3px;opacity:0;transition:opacity .4s;box-shadow:0 0 0 1px rgba(0,0,0,.3)}
+.mbox.on{opacity:1}
+.mclock{position:absolute;left:7px;top:7px;font:500 10px var(--mono);color:#fff;background:rgba(15,13,20,.66);padding:3px 7px;border-radius:999px}
+.mdots{display:flex;gap:4px;margin-top:9px}
+.mdots i{flex:1;height:3px;border-radius:2px;background:var(--line);transition:background .3s}
+.mdots i.on{background:var(--cam)}
+.marrow{position:relative;height:2px;background:#cfc8ba;margin:0 6px}
+.marrow::after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left-color:#cfc8ba;border-right:0}
+.mvert{display:flex;align-items:center;justify-content:flex-end;gap:10px;height:42px;padding-right:22%;font:500 10.5px var(--mono);color:var(--muted)}
+.mvert i{display:block;width:2px;height:100%;background:#cfc8ba;position:relative}
+.mvert i::before,.mvert i::after{content:"";position:absolute;left:-4px;border:5px solid transparent}
+.mvert i::before{top:-1px;border-bottom-color:#cfc8ba;border-top:0}
+.mvert i::after{bottom:-1px;border-top-color:#cfc8ba;border-bottom:0}
+.mgrid{display:grid;grid-template-columns:38px 1fr 1fr 18px;gap:5px 6px;align-items:center;font:400 10px var(--mono);color:var(--muted)}
+.mgrid .hd{font-weight:500;color:var(--ink2);text-align:center}
+.mgrid .hd small{display:block;font-size:8.5px;font-weight:400;color:var(--muted);letter-spacing:0}
+.mgrid .cell{height:18px;border-radius:5px;display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding:3px;background:rgba(74,64,224,.1);transition:background .4s,box-shadow .4s,opacity .4s,transform .4s}
+.mgrid .cell i{border-radius:2px;background:rgba(74,64,224,.38)}
+.mgrid .cell.o{background:rgba(233,138,18,.14)}
+.mgrid .cell.o i{background:rgba(233,138,18,.5)}
+.mgrid .r{opacity:0;transform:translateY(-4px);transition:opacity .4s,transform .4s}
+.mgrid .r.on{opacity:1;transform:none}
+.mgrid .cell.hl{box-shadow:0 0 0 2px var(--cam)}
+.mgrid .cell.o.hl{box-shadow:0 0 0 2px #e58a12}
+.mgrid .more{text-align:center;color:var(--faint)}
+.mnote{margin-top:10px;font-size:11px;color:var(--muted)}
+.mc.query{background:var(--night);border-color:var(--night);color:var(--night-ink)}
+.mc.query .mlabel{color:var(--night-muted)}
+.mq{font-size:13px;line-height:1.5;font-weight:500;margin:0 0 12px;letter-spacing:-.01em}
+.mstep{display:grid;grid-template-columns:62px minmax(0,1fr);gap:4px 10px;align-items:baseline;padding:8px 0;border-top:1px solid var(--night-line);opacity:.22;transition:opacity .5s}
+.mstep.on{opacity:1}
+.mstep b{font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--night-muted)}
+.mstep code{font:500 11px/1.5 var(--mono);color:#cbc3ff;overflow-wrap:anywhere}
+.mstep span{grid-column:2;font:400 11px/1.5 var(--mono);color:var(--night-muted)}
+.mstep .ans{font:600 12px var(--sans);color:#3d2a00;background:#ffe7ad;padding:4px 10px;border-radius:999px;justify-self:start;grid-column:2}
 @media (max-width:1180px){
   .hero{min-height:0;padding:44px 0 0;display:flex;flex-direction:column}
   .scene{order:2}
   .hero-layout{width:min(1160px,calc(100% - 56px))}
   .hero-content{width:100%;margin:0 auto}
-  .scene{position:relative;inset:auto;width:100%;height:340px;margin-top:44px}
-  .wall{inset:-40% -6% -40% -6%;grid-template-columns:repeat(4,1fr);transform:rotate(6deg)}
-  .wcol:nth-child(3){display:flex}
-  .scene::after{background:linear-gradient(180deg,#faf7f1 0%,rgba(250,247,241,.5) 16%,transparent 40%)}
+  .scene{position:relative;inset:auto;width:100%;margin-top:44px;padding:0 28px 48px}
 }
 @media (max-width:640px){
   .hero-layout{width:calc(100% - 36px)}
@@ -86,7 +115,9 @@ sup{font-size:.66em;color:#4a40e0;margin-left:2px}
   .affil{font-size:11.5px;gap:4px 14px}.notes{gap:4px 14px;font-size:10.5px}
   .logos{margin-top:32px;gap:16px 26px}.logos img{height:calc(var(--h,36px)*.8)}
   .btns{gap:8px;margin-top:36px}.btn{min-height:48px;min-width:0;padding:10px 16px;font-size:13px}
-  .scene{height:240px}.wall{grid-template-columns:repeat(3,1fr)}
+  .scene{padding:0 18px 36px}
+  .mrow1{grid-template-columns:1fr}.mrow1 .marrow{display:none}.mrow1 .mc.stream{margin-bottom:12px}
+  .mvert{padding-right:50%}
 }
 
 /* demo */
@@ -286,11 +317,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <script>document.documentElement.classList.add('js')</script>
 
 <nav id="nav"><div class="wrap">
-  <a class="brand" href="#top"><img src="static/logo.svg" alt="DynaMiner"></a>
+  <a class="brand" href="#top">DynaMiner</a>
   <ul>
     <li><a href="#top">Overview</a></li>
     <li><a href="#idea">Idea</a></li>
     <li><a href="#method">Method</a></li>
+    <li><a href="#live">In action</a></li>
     <li><a href="#results">Results</a></li>
     <li><a href="#bench">Benchmark</a></li>
     <li><a href="#paper">Figures</a></li>
@@ -299,12 +331,34 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </div></nav>
 
 <header class="hero" id="top">
-  <div class="scene" aria-hidden="true"><div class="wall"><div class="wcol"><img src="static/wall/w00.jpg" alt="" loading="eager"><img src="static/wall/w03.jpg" alt="" loading="eager"><img src="static/wall/w06.jpg" alt="" loading="eager"><img src="static/wall/w09.jpg" alt="" loading="eager"><img src="static/wall/w12.jpg" alt="" loading="eager"><img src="static/wall/w15.jpg" alt="" loading="eager"><img src="static/wall/w18.jpg" alt="" loading="eager"><img src="static/wall/w21.jpg" alt="" loading="eager"><img src="static/wall/w00.jpg" alt="" loading="eager"><img src="static/wall/w03.jpg" alt="" loading="eager"><img src="static/wall/w06.jpg" alt="" loading="eager"><img src="static/wall/w09.jpg" alt="" loading="eager"><img src="static/wall/w12.jpg" alt="" loading="eager"><img src="static/wall/w15.jpg" alt="" loading="eager"><img src="static/wall/w18.jpg" alt="" loading="eager"><img src="static/wall/w21.jpg" alt="" loading="eager"></div><div class="wcol"><img src="static/wall/w01.jpg" alt="" loading="eager"><img src="static/wall/w04.jpg" alt="" loading="eager"><img src="static/wall/w07.jpg" alt="" loading="eager"><img src="static/wall/w10.jpg" alt="" loading="eager"><img src="static/wall/w13.jpg" alt="" loading="eager"><img src="static/wall/w16.jpg" alt="" loading="eager"><img src="static/wall/w19.jpg" alt="" loading="eager"><img src="static/wall/w22.jpg" alt="" loading="eager"><img src="static/wall/w01.jpg" alt="" loading="eager"><img src="static/wall/w04.jpg" alt="" loading="eager"><img src="static/wall/w07.jpg" alt="" loading="eager"><img src="static/wall/w10.jpg" alt="" loading="eager"><img src="static/wall/w13.jpg" alt="" loading="eager"><img src="static/wall/w16.jpg" alt="" loading="eager"><img src="static/wall/w19.jpg" alt="" loading="eager"><img src="static/wall/w22.jpg" alt="" loading="eager"></div><div class="wcol"><img src="static/wall/w02.jpg" alt="" loading="eager"><img src="static/wall/w05.jpg" alt="" loading="eager"><img src="static/wall/w08.jpg" alt="" loading="eager"><img src="static/wall/w11.jpg" alt="" loading="eager"><img src="static/wall/w14.jpg" alt="" loading="eager"><img src="static/wall/w17.jpg" alt="" loading="eager"><img src="static/wall/w20.jpg" alt="" loading="eager"><img src="static/wall/w23.jpg" alt="" loading="eager"><img src="static/wall/w02.jpg" alt="" loading="eager"><img src="static/wall/w05.jpg" alt="" loading="eager"><img src="static/wall/w08.jpg" alt="" loading="eager"><img src="static/wall/w11.jpg" alt="" loading="eager"><img src="static/wall/w14.jpg" alt="" loading="eager"><img src="static/wall/w17.jpg" alt="" loading="eager"><img src="static/wall/w20.jpg" alt="" loading="eager"><img src="static/wall/w23.jpg" alt="" loading="eager"></div></div></div>
+  <div class="scene"><div class="mstage" id="mstage" role="img" aria-label="DynaMiner appends one row of poses per second to its kinematic table and answers a question by querying the table with tools.">
+    <div class="mrow1">
+      <div class="mc stream"><div class="mlabel">Video stream</div>
+        <div class="mframe"><img src="static/ex/position_bwd_0.jpg" alt=""><img src="static/ex/position_bwd_1.jpg" alt=""><img src="static/ex/position_bwd_2.jpg" alt=""><img src="static/ex/position_bwd_3.jpg" alt=""><div class="mbox" style="left:37.81%;top:7.22%;width:16.72%;height:65.56%"></div><span class="mclock"></span></div>
+        <div class="mdots"><i></i><i></i><i></i><i></i></div></div>
+      <div class="marrow"></div>
+      <div class="mc"><div class="mlabel">Lightweight Kinematic Table</div>
+        <div class="mgrid">
+          <div class="hd">t</div><div class="hd">camera<small>pos · ori · fov</small></div><div class="hd">obj1<small>pos · ori · box</small></div><div></div>
+          <div class="r k0">1 s</div><div class="r cell c k0"><i></i><i></i><i></i></div><div class="r cell o k0"><i></i><i></i><i></i></div><div class="r more k0">⋯</div><div class="r k1">2 s</div><div class="r cell c k1"><i></i><i></i><i></i></div><div class="r cell o k1"><i></i><i></i><i></i></div><div class="r more k1">⋯</div>
+          <div class="r k2" style="grid-column:1/-1;text-align:center;line-height:8px">⋮</div>
+          <div class="r k3">20 s</div><div class="r cell c k3"><i></i><i></i><i></i></div><div class="r cell o k3"><i></i><i></i><i></i></div><div class="r more k3">⋯</div>
+        </div>
+        <div class="mnote">One row per second. Poses only, no dynamics.</div></div>
+    </div>
+    <div class="mvert"><span>calls</span><i></i><span>values</span></div>
+    <div class="mc query"><div class="mlabel">Tool-Interleaved Table Querying</div>
+      <p class="mq">Where was the elephant at [242, 26, 349, 262] in the current frame 19.5 seconds ago, judged from where the camera is looking now?</p>
+      <div class="mstep s1"><b>Find</b><code>find([242, 26, 349, 262], now)</code><span>= obj1</span></div>
+      <div class="mstep s2"><b>Compute</b><code>relation(obj1, camera, now-19.5, now, view=camera@now)</code><span>screen: behind the camera, … , centre, centre</span></div>
+      <div class="mstep s3"><b>Answer</b><span class="ans">A. behind the camera</span></div>
+    </div>
+  </div></div>
   <div class="hero-layout"><div class="hero-content">
-    <h1 style="margin:0"><span class="wordmark"><img src="static/logo.svg" alt="DynaMiner" width="1105" height="275"></span>
+    <h1 style="margin:0"><span class="wordmark">DynaMiner</span>
       <span class="title">Online Dynamic Spatial Reasoning<br>by <span class="accent">Querying a Lightweight Kinematic Table</span></span></h1>
     <div class="authors">
-      <div><span>Jiaqi Mao<sup>1,*,‡</sup></span><span>Yueru Luo<sup>1,*</sup></span><span>Xiaoyu Ye<sup>1,*</sup></span><span>Junjie Wang<sup>1</sup></span><span>Qiwei Liang<sup>2</sup></span><span>Tsung-Hui Chang<sup>1</sup></span></div>
+      <div><span>Jiaqi Mao<sup>1,4,*,‡</sup></span><span>Yueru Luo<sup>1,4,*</sup></span><span>Xiaoyu Ye<sup>1,4,*</sup></span><span>Junjie Wang<sup>1</sup></span><span>Qiwei Liang<sup>2</sup></span><span>Tsung-Hui Chang<sup>1</sup></span></div>
       <div><span>Chun-Mei Feng<sup>3</sup></span><span>Bingbing Liu<sup>4</sup></span><span>Xu Yan<sup>4,†</sup></span><span>Zhen Li<sup>1,†</sup></span></div>
     </div>
     <p class="notes" style="margin-bottom:0"><span>* Equal contribution</span><span>‡ Project lead</span><span>† Corresponding authors</span></p>
@@ -323,32 +377,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     </div>
   </div></div>
 </header>
-
-<section id="live" style="padding-bottom:0"><div class="wrap">
-  <div class="head rv"><div class="num">Live example</div><h2>A question arrives.<br><span>The table answers.</span></h2></div>
-  <div class="demo rv" id="demo">
-    <div class="demo-top">
-      <div class="lbl">Real tool-call chains from the evaluation logs</div>
-      <div class="pills" id="expills"></div>
-    </div>
-    <div class="demo-grid">
-      <div>
-        <div class="stage" id="stage"><div class="clock" id="clock"></div></div>
-        <div class="strip" id="strip"></div>
-        <div class="qa">
-          <div class="tag" id="qtag"></div>
-          <p id="qtext"></p>
-          <div class="opts" id="opts"></div>
-        </div>
-      </div>
-      <div class="console">
-        <div class="console-h"><span>DynaMiner queries its table</span><button class="replay" id="replay">Replay</button></div>
-        <div class="console-b" id="con"></div>
-      </div>
-    </div>
-    <div class="demo-foot">Boxes are drawn for illustration only: the model receives clean frames and locates each object by the coordinates in the question. Lengths in the table have no metric unit.</div>
-  </div>
-</div></section>
 
 <section id="idea"><div class="wrap">
   <div class="idea">
@@ -424,9 +452,35 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </div>
 </div></section>
 
+<section id="live"><div class="wrap">
+  <div class="head rv"><div class="num">03 / In action</div><h2>A question arrives.<br><span>The table answers.</span></h2></div>
+  <div class="demo rv" id="demo">
+    <div class="demo-top">
+      <div class="lbl">Real tool-call chains from the evaluation logs</div>
+      <div class="pills" id="expills"></div>
+    </div>
+    <div class="demo-grid">
+      <div>
+        <div class="stage" id="stage"><div class="clock" id="clock"></div></div>
+        <div class="strip" id="strip"></div>
+        <div class="qa">
+          <div class="tag" id="qtag"></div>
+          <p id="qtext"></p>
+          <div class="opts" id="opts"></div>
+        </div>
+      </div>
+      <div class="console">
+        <div class="console-h"><span>DynaMiner queries its table</span><button class="replay" id="replay">Replay</button></div>
+        <div class="console-b" id="con"></div>
+      </div>
+    </div>
+    <div class="demo-foot">Boxes are drawn for illustration only: the model receives clean frames and locates each object by the coordinates in the question. Lengths in the table have no metric unit.</div>
+  </div>
+</div></section>
+
 <section id="results" class="dark"><div class="wrap">
   <div class="rv">
-    <div class="num">03 / Results</div>
+    <div class="num">04 / Results</div>
     <h2>Highest accuracy<br><span>on three benchmarks.</span></h2>
     <div><div class="pills" id="rpills"></div></div>
   </div>
@@ -474,7 +528,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <section id="bench"><div class="wrap">
   <div class="head rv">
-    <div class="num">04 / Data engine and benchmark</div>
+    <div class="num">05 / Data engine and benchmark</div>
     <h2>Five quantities.<br><span>The past and the near future.</span></h2>
     <p class="lead">OnDyn-Engine turns videos into question-answer pairs and tool-call chains for training, and into the verified OnDyn-Bench on held-out videos, where both the objects and the camera move.</p>
   </div>
@@ -501,7 +555,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <section id="paper" class="tint"><div class="wrap">
   <div class="head rv">
-    <div class="num">05 / From the paper</div>
+    <div class="num">06 / From the paper</div>
     <h2>Questions, chains<br><span>and comparisons.</span></h2>
   </div>
   <div class="rv">
@@ -516,7 +570,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <section id="cite"><div class="wrap">
   <div class="cite">
     <div class="rv">
-      <div class="num">06 / Citation</div>
+      <div class="num">07 / Citation</div>
       <h2>Build on<br><span>DynaMiner.</span></h2>
       <p class="body">If you find the method, OnDyn-Engine or OnDyn-Bench useful, please cite the paper.</p>
     </div>
@@ -544,6 +598,29 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <script>
 const $=s=>document.querySelector(s), el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
 const esc=s=>s.replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m]));
+
+/* ---------- hero: method in motion ---------- */
+(function(){
+  const st=$('#mstage'); if(!st) return;
+  const imgs=[...st.querySelectorAll('.mframe img')], dots=[...st.querySelectorAll('.mdots i')], clock=st.querySelector('.mclock'), box=st.querySelector('.mbox');
+  const labels=['19.5 s ago','13 s ago','6.5 s ago','now'];
+  const rows=k=>st.querySelectorAll('.mgrid .k'+k), steps=[1,2,3].map(n=>st.querySelector('.s'+n));
+  const cells=sel=>st.querySelectorAll('.mgrid '+sel);
+  let T=[];
+  const at=(ms,f)=>T.push(setTimeout(f,ms));
+  function frame(i){imgs.forEach((m,j)=>m.classList.toggle('on',j===i));dots.forEach((d,j)=>d.classList.toggle('on',j<=i));clock.textContent=labels[i];box.classList.toggle('on',i===3);rows(i).forEach(e=>e.classList.add('on'));}
+  function reset(){T.forEach(clearTimeout);T=[];st.querySelectorAll('.r').forEach(e=>e.classList.remove('on'));st.querySelectorAll('.hl').forEach(e=>e.classList.remove('hl'));steps.forEach(e=>e.classList.remove('on'));}
+  function final(){reset();[0,1,2,3].forEach(frame);steps.forEach(e=>e.classList.add('on'));cells('.cell.k3.o').forEach(e=>e.classList.add('hl'));}
+  function play(){
+    reset(); frame(0);
+    at(1100,()=>frame(1)); at(2200,()=>frame(2)); at(3300,()=>frame(3));
+    at(4600,()=>{steps[0].classList.add('on');cells('.cell.o.k3').forEach(e=>e.classList.add('hl'));});
+    at(6400,()=>{steps[1].classList.add('on');cells('.cell').forEach(e=>e.classList.add('hl'));});
+    at(8400,()=>{steps[2].classList.add('on');st.querySelectorAll('.hl').forEach(e=>e.classList.remove('hl'));});
+    at(13000,play);
+  }
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches) final(); else play();
+})();
 
 /* ---------- demo: real chains ---------- */
 (function(){
