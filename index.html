@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DynaMiner · Online Dynamic Spatial Reasoning by Querying a Lightweight Kinematic Table</title>
+<meta name="description" content="DynaMiner records only the states of a video stream in a Lightweight Kinematic Table and derives the dynamics it needs by querying them with tools.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%233b6ff0%27/%3E%3Ctext x=%2716%27 y=%2723%27 font-family=%27Arial,sans-serif%27 font-weight=%27700%27 font-size=%2720%27 text-anchor=%27middle%27 fill=%27white%27%3ED%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f5f8f9; --card:#ffffff; --ink:#15323a; --ink2:#35525a; --muted:#6c8389; --faint:#93a5a9; --line:#dde7e8;
+  --cam:#3f74d8; --obj:#d4487c; --vlm:#7b5cf0; --tool:#159e88;
+  --cam-t:#eef3fc; --tool-t:#e9f5f2; --vlm-t:#f1eefd; --obj-t:#fbeef3;
+  --night:#10343b; --night2:#163f47; --night-line:#25545d; --night-ink:#edf8f8; --night-muted:#93b4b8;
+  --serif:Inter,"Segoe UI",system-ui,sans-serif; --sans:Inter,"Segoe UI",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --r:22px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:#fff;color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:30;background:rgba(247,250,250,.86);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+nav.stuck{border-color:var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;max-width:1480px}
+.brand{display:block}
+.brand img{height:30px;width:auto}
+nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;font-size:14px;color:var(--muted)}
+nav ul a{text-decoration:none;padding:6px 0;position:relative;transition:color .2s}
+nav ul a:hover,nav ul a.on{color:var(--ink)}
+nav ul a.on::after{content:"";position:absolute;left:50%;bottom:-3px;width:4px;height:4px;border-radius:50%;background:var(--tool);transform:translateX(-50%)}
+
+/* hero */
+.hero{position:relative;isolation:isolate;display:grid;align-items:center;min-height:calc(100vh - 64px);min-height:calc(100dvh - 64px);padding:40px 0;background:var(--paper);overflow:hidden}
+.hero-layout{width:min(1480px,calc(100% - 96px));margin:0 auto}
+.hero-content{width:60%;max-width:800px;text-align:center}
+.wordmark{display:block;width:min(520px,82%);margin:0 auto 6px}
+.wordmark img{width:100%;height:auto}
+.title{display:block;font-size:clamp(22px,2.1vw,31px);line-height:1.34;font-weight:600;letter-spacing:-.03em;margin:0}
+.title .accent{color:#1f8a82}
+.authors{margin-top:44px;font-size:14px;font-weight:500;line-height:1.7;display:flex;flex-direction:column;gap:10px}
+.authors div{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 26px}
+.authors span{white-space:nowrap}
+sup{font-size:.66em;color:#1f8a82;margin-left:2px}
+.notes,.affil{display:flex;flex-wrap:wrap;justify-content:center;color:#3d5d65}
+.notes{gap:4px 24px;font-size:11.5px;margin-top:14px}
+.affil{gap:5px 26px;font-size:12.5px;margin-top:12px}
+.logos{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:22px 44px;margin-top:48px}
+.logos img{height:42px;width:auto}
+.btns{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;margin-top:56px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:11px;min-height:54px;min-width:128px;padding:12px 24px;border-radius:999px;font-weight:600;font-size:14.5px;text-decoration:none;color:#fff;transition:transform .2s,box-shadow .2s;white-space:nowrap}
+.btn svg{width:21px;height:21px;flex:none}
+.btn.paper{background:#b31b1b}.btn.code{background:#1c1c1e}.btn.data{background:#ffda65;color:#342904;box-shadow:inset 0 0 0 1px rgba(25,25,25,.08)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(42,47,42,.16)}
+.btn[aria-disabled=true]{pointer-events:none}
+.btn em{font-style:normal;font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.62}
+.scene{position:absolute;inset:0 0 0 auto;width:50%;z-index:-1;overflow:hidden}
+.wall{position:absolute;inset:-22% -14% -22% 4%;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;transform:rotate(9deg)}
+.wcol{display:flex;flex-direction:column;gap:18px;animation:drift 70s linear infinite;will-change:transform}
+.wcol:nth-child(2){animation-duration:92s;animation-direction:reverse}
+.wcol:nth-child(3){animation-duration:80s}
+.wcol img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:18px;box-shadow:0 18px 40px -22px rgba(16,52,59,.55)}
+@keyframes drift{from{transform:translateY(0)}to{transform:translateY(calc(-50% - 9px))}}
+.scene::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#f5f8f9 0%,rgba(245,248,249,.92) 9%,rgba(245,248,249,.6) 24%,rgba(245,248,249,.18) 42%,transparent 60%),linear-gradient(180deg,rgba(245,248,249,.85) 0%,transparent 14%,transparent 86%,rgba(245,248,249,.9) 100%)}
+@media (prefers-reduced-motion:reduce){.wcol{animation:none}}
+@media (max-width:1180px){
+  .hero{min-height:0;padding:44px 0 0;display:flex;flex-direction:column}
+  .scene{order:2}
+  .hero-layout{width:min(1160px,calc(100% - 56px))}
+  .hero-content{width:100%;margin:0 auto}
+  .scene{position:relative;inset:auto;width:100%;height:340px;margin-top:44px}
+  .wall{inset:-40% -6% -40% -6%;grid-template-columns:repeat(4,1fr);transform:rotate(6deg)}
+  .wcol:nth-child(3){display:flex}
+  .scene::after{background:linear-gradient(180deg,#f5f8f9 0%,rgba(245,248,249,.5) 16%,transparent 40%)}
+}
+@media (max-width:640px){
+  .hero-layout{width:calc(100% - 36px)}
+  .authors{font-size:13px;margin-top:32px}.authors div{gap:4px 14px}
+  .affil{font-size:11.5px;gap:4px 14px}.notes{gap:4px 14px;font-size:10.5px}
+  .logos{margin-top:32px}.logos img{height:32px}
+  .btns{gap:8px;margin-top:36px}.btn{min-height:48px;min-width:0;padding:10px 16px;font-size:13px}
+  .scene{height:240px}.wall{grid-template-columns:repeat(3,1fr)}
+}
+
+/* demo */
+.demo{background:var(--night);color:var(--night-ink);border-radius:28px;padding:26px;margin-top:8px;box-shadow:0 40px 80px -50px rgba(19,28,38,.7)}
+.demo-top{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin-bottom:20px}
+.demo *{scrollbar-width:thin;scrollbar-color:#35465a transparent}
+.demo .pills{border:0;padding:0;gap:6px;border-radius:0}
+.demo .pill{font-size:12.5px;padding:6px 13px;border:1px solid var(--night-line)}
+.demo .pill.on{border-color:#dff3ee}
+.demo-top .lbl{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--night-muted)}
+.pills{display:flex;flex-wrap:wrap;gap:4px;padding:4px;border:1px solid var(--night-line);border-radius:999px}
+.pill{border:0;background:transparent;color:var(--night-muted);padding:7px 14px;border-radius:999px;font-size:13px;cursor:pointer;transition:all .2s;white-space:nowrap}
+.pill:hover{color:var(--night-ink)}
+.pill.on{background:#dff3ee;color:#0f3b34}
+.demo-grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:22px}
+.demo-grid>*,.panel>*,.duo>*,.idea>*,.cite>*,.trio>*{min-width:0}
+.stage{position:relative;border-radius:16px;overflow:hidden;background:#000;aspect-ratio:16/9}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s}
+.stage img.on{opacity:1}
+.box{position:absolute;border:2px solid #ff7fa8;border-radius:4px;box-shadow:0 0 0 1px rgba(0,0,0,.35);opacity:0;transition:opacity .4s}
+.box.b2{border-color:#6fe0c8}
+.box.on{opacity:1}
+.box b{position:absolute;left:-2px;top:-20px;font:500 10.5px var(--mono);background:#ff7fa8;color:#35101e;padding:1px 6px;border-radius:4px 4px 4px 0}
+.box.b2 b{background:#6fe0c8;color:#0b3028}
+.clock{position:absolute;left:12px;top:12px;font:500 11.5px var(--mono);background:rgba(10,14,20,.7);backdrop-filter:blur(6px);padding:4px 9px;border-radius:999px;color:#fff}
+.strip{display:flex;gap:8px;margin-top:10px}
+.strip button{flex:1;border:0;padding:0;background:none;cursor:pointer;text-align:left}
+.strip img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;opacity:.42;outline:2px solid transparent;outline-offset:-2px;transition:all .3s}
+.strip .on img{opacity:1;outline-color:#dff3ee}
+.strip span{display:block;font:400 10.5px var(--mono);color:var(--night-muted);margin-top:5px}
+.qa{margin-top:18px}
+.qa .tag{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--night-muted)}
+.qa p{font-size:17px;line-height:1.5;margin:8px 0 14px;font-weight:500;letter-spacing:-.012em}
+.qa p code{font:400 .72em var(--mono);color:#ff9dbb;background:rgba(255,127,168,.12);padding:2px 6px;border-radius:5px;white-space:nowrap}
+.qa p code.c2{color:#7fe6d0;background:rgba(111,224,200,.12)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{font-size:13px;padding:6px 12px;border:1px solid var(--night-line);border-radius:999px;color:var(--night-muted);transition:all .4s}
+.opt.hit{background:#dff3ee;border-color:#dff3ee;color:#0f3b34}
+.console{background:var(--night2);border:1px solid var(--night-line);border-radius:16px;display:flex;flex-direction:column;min-height:0}
+.console-h{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--night-line);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--night-muted)}
+.replay{border:1px solid var(--night-line);background:none;border-radius:999px;padding:4px 11px;font-size:11.5px;letter-spacing:0;text-transform:none;color:var(--night-muted);cursor:pointer}
+.replay:hover{color:var(--night-ink);border-color:#40536a}
+.console-b{padding:16px;overflow:auto;flex:1;max-height:520px}
+.step{opacity:0;transform:translateY(6px);transition:opacity .45s,transform .45s;margin-bottom:16px}
+.step.on{opacity:1;transform:none}
+.step .rn{font:500 10.5px var(--mono);color:var(--night-muted);letter-spacing:.08em;margin-bottom:6px}
+.step .th{font-size:14px;line-height:1.55;color:#cfd8e1;margin-bottom:8px}
+.call{font:500 12.5px/1.5 var(--mono);background:rgba(21,158,136,.16);border:1px solid rgba(111,224,200,.28);color:#8eead6;border-radius:8px;padding:7px 10px;margin-top:6px;overflow-wrap:anywhere}
+.call::before{content:"→ ";opacity:.6}
+.ret{font:400 12px/1.6 var(--mono);color:#93a3b5;white-space:pre;overflow-x:auto;padding:8px 10px 6px}
+.final .th{color:var(--night-ink)}
+.verdict{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;background:#dff3ee;color:#0f3b34;padding:6px 12px;border-radius:999px;margin-top:4px}
+.verdict svg{width:14px;height:14px}
+.demo-foot{margin-top:16px;font-size:12.5px;color:var(--night-muted)}
+
+/* sections */
+section{padding:104px 0}
+.tint{background:var(--paper)}
+.num{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--tool);font-weight:500}
+h2{font-weight:600;font-size:clamp(30px,3.7vw,40px);line-height:1.14;letter-spacing:-.045em;margin:14px 0 0}
+h2 span{color:var(--faint)}
+.lead{font-size:17.5px;line-height:1.7;color:var(--ink2);max-width:660px;margin:26px 0 0}
+.lead b,.body b{font-weight:600;color:var(--ink)}
+.body{font-size:16px;color:var(--ink2);max-width:660px;margin:16px 0 0}
+.head{margin-bottom:48px}
+.idea{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+
+.fig{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.fig .cap-t{padding:16px 22px 0;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.fig .pic{padding:18px 22px;cursor:zoom-in}
+.fig .pic.wide{overflow-x:auto}
+.fig .pic.wide img{min-width:720px}
+.fig figcaption,.fig .cap{border-top:1px solid var(--line);padding:14px 22px 16px;font-size:13.5px;color:var(--muted);line-height:1.6}
+figure{margin:0}
+
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.tc{border-radius:var(--r);padding:26px 26px 28px;display:flex;flex-direction:column}
+.tc.a{background:var(--cam-t)}.tc.b{background:var(--tool-t)}.tc.c{background:var(--vlm-t)}
+.tc .row1{display:flex;justify-content:space-between;font:400 11px var(--mono);color:var(--muted);letter-spacing:.04em}
+.tc h3{font-weight:600;font-size:30px;letter-spacing:-.035em;line-height:1.1;margin:18px 0 12px}
+.tc.a h3{color:#28508f}.tc.b h3{color:#0f6b5c}.tc.c h3{color:#4d37a6}
+.tc p{margin:0 0 22px;font-size:14.5px;line-height:1.65;color:var(--ink2)}
+.viz{margin-top:auto;background:rgba(255,255,255,.72);border:1px solid rgba(27,29,34,.07);border-radius:14px;padding:14px;font:400 11.5px var(--mono);color:var(--ink2)}
+.mt{display:grid;grid-template-columns:34px 1fr 1fr 1fr;gap:5px;align-items:center}
+.mt .h{font-size:10px;color:var(--muted);text-align:center}
+.mt .t{color:var(--muted);font-size:10.5px}
+.mt .c{height:20px;border-radius:5px;background:rgba(63,116,216,.16)}
+.mt .o{height:20px;border-radius:5px;background:rgba(212,72,124,.14)}
+.mt .new{animation:pulse 2.4s ease-in-out infinite}
+.mt .gap{background:repeating-linear-gradient(135deg,rgba(27,29,34,.06) 0 4px,transparent 4px 8px)}
+@keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
+.viz small{display:block;margin-top:10px;font-size:10.5px;color:var(--muted);font-family:var(--sans)}
+.tg{display:grid;grid-template-columns:76px 1fr;gap:8px 10px;align-items:center}
+.tg .g{font-family:var(--sans);font-size:11.5px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{background:#fff;border:1px solid rgba(21,158,136,.3);color:#0f6b5c;border-radius:6px;padding:2px 7px;font-size:11px}
+.sb{display:flex;height:14px;border-radius:7px;overflow:hidden;margin-bottom:12px}
+.sb i{display:block}
+.lg{display:grid;gap:5px;font-family:var(--sans);font-size:12px}
+.lg div{display:flex;align-items:center;gap:8px}
+.lg i{width:8px;height:8px;border-radius:2px;flex:none}
+.lg b{margin-left:auto;font:500 11.5px var(--mono)}
+
+/* results (dark) */
+.dark{background:var(--night);color:var(--night-ink)}
+.dark .num{color:#6fe0c8}
+.dark h2 span{color:#6d7f92}
+.dark .pills{display:inline-flex;margin:40px 0 18px}
+.panel{background:var(--night2);border:1px solid var(--night-line);border-radius:var(--r);padding:34px;display:grid;grid-template-columns:.8fr 1.2fr;gap:44px}
+.panel .k{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--night-muted)}
+.panel h3{font-weight:500;font-size:22px;margin:10px 0 0;letter-spacing:-.02em}
+.big{font-weight:500;font-size:clamp(56px,6.4vw,76px);line-height:1;letter-spacing:-.05em;margin:26px 0 22px}
+.big sup{font-size:.3em;color:var(--night-muted);letter-spacing:0;margin-left:4px;vertical-align:top;position:relative;top:.5em}
+.panel p{margin:0;font-size:14px;line-height:1.7;color:var(--night-muted);max-width:320px}
+.bars .ax{display:flex;justify-content:space-between;font:400 10.5px var(--mono);color:#5d7084;margin:0 52px 8px 168px}
+.br{display:grid;grid-template-columns:156px 1fr 40px;gap:12px;align-items:center;font-size:13px;color:var(--night-muted);height:27px}
+.br .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.br .tr{height:12px;border-radius:3px;background:rgba(255,255,255,.035);position:relative}
+.br .tr i{position:absolute;inset:0 auto 0 0;width:0;border-radius:3px;background:#40536a;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.br .v{font:400 12px var(--mono);text-align:right}
+.br.us{color:var(--night-ink);font-weight:500}
+.br.us .tr i{background:linear-gradient(90deg,#3ab7a0,#9bedd9)}
+.duo{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;margin-top:16px}
+.dcard{background:var(--night2);border:1px solid var(--night-line);border-radius:var(--r);padding:28px 30px}
+.dcard h4{font-weight:500;font-size:21px;line-height:1.3;margin:8px 0 6px;letter-spacing:-.025em}
+.dcard p{margin:0 0 18px;font-size:13.5px;color:var(--night-muted);line-height:1.65}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:12.5px;color:var(--night-muted);margin-top:6px}
+.legend i{display:inline-block;width:14px;height:2px;margin-right:7px;vertical-align:middle;border-radius:2px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--night-line);border:1px solid var(--night-line);border-radius:14px;overflow:hidden}
+.tile{background:var(--night2);padding:18px}
+.tile b{display:block;font-weight:500;font-size:27px;letter-spacing:-.04em;line-height:1.1}
+.tile b small{font-size:.5em;color:var(--night-muted);margin-left:3px}
+.tile span{font-size:12.5px;color:var(--night-muted);line-height:1.45;display:block;margin-top:6px}
+
+/* bench */
+.statrow{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 0 40px}
+.statrow div{padding:26px 24px;border-left:1px solid var(--line)}
+.statrow div:first-child{border-left:0;padding-left:0}
+.statrow b{display:block;font-weight:500;font-size:42px;letter-spacing:-.05em;line-height:1}
+.statrow span{font-size:13px;color:var(--muted);display:block;margin-top:10px}
+.matrix{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-bottom:16px}
+.mrow{display:grid;grid-template-columns:200px 1fr 1fr;border-top:1px solid var(--line)}
+.mrow:first-child{border-top:0}
+.mrow>div{padding:16px 22px;font-size:14px;color:var(--ink2);line-height:1.5}
+.mrow>div+div{border-left:1px solid var(--line)}
+.mrow.hd>div{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);padding:13px 22px}
+.mrow .q{font-weight:600;font-size:15.5px;color:var(--ink);letter-spacing:-.015em}
+.mrow .hd-b::before,.mrow .hd-p::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:8px;background:var(--cam)}
+.mrow .hd-p::before{background:var(--obj)}
+
+/* gallery */
+.gtabs{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px;margin-bottom:18px}
+.gtab{border:0;background:none;padding:8px 16px;border-radius:999px;font-size:13.5px;color:var(--muted);cursor:pointer;transition:all .2s}
+.gtab.on{background:var(--ink);color:#fff}
+
+/* cite */
+.cite{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}
+.bib{background:var(--night);border-radius:var(--r);overflow:hidden}
+.bib-h{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;border-bottom:1px solid var(--night-line);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--night-muted)}
+.bib-h button{border:1px solid var(--night-line);background:none;color:var(--night-ink);border-radius:999px;padding:5px 13px;font-size:12px;letter-spacing:0;text-transform:none;cursor:pointer}
+pre{margin:0;padding:22px 20px;font:400 12.5px/1.75 var(--mono);color:#cfd8e1;overflow-x:auto}
+footer{border-top:1px solid var(--line);padding:30px 0 46px;font-size:13px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:60;background:rgba(15,18,22,.88);display:none;align-items:center;justify-content:center;padding:28px;cursor:zoom-out}
+.lb.on{display:flex}
+.lb img{max-width:100%;max-height:100%;border-radius:10px;background:#fff}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}.mt .new{animation:none}}
+
+@media (max-width:900px){
+  nav ul{display:none}
+  .wrap{padding:0 18px}
+  section{padding:72px 0}
+  .demo{padding:16px;border-radius:22px}
+  .demo-grid,.idea,.panel,.duo,.cite{grid-template-columns:1fr;gap:26px}
+  .trio{grid-template-columns:1fr}
+  .statrow{grid-template-columns:1fr 1fr}
+  .statrow div:nth-child(3){border-left:0;padding-left:0;border-top:1px solid var(--line)}
+  .statrow div:nth-child(4){border-top:1px solid var(--line)}
+  .mrow{grid-template-columns:1fr}
+  .mrow>div+div{border-left:0;border-top:1px dashed var(--line)}
+  .mrow.hd{display:none}
+  .br{grid-template-columns:112px 1fr 38px}
+  .bars .ax{margin-left:124px;margin-right:50px}
+  .panel{padding:22px}
+  .pills{border-radius:18px}
+  .console-b{max-height:420px}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+
+<nav id="nav"><div class="wrap">
+  <a class="brand" href="#top"><img src="static/logo.svg" alt="DynaMiner"></a>
+  <ul>
+    <li><a href="#top">Overview</a></li>
+    <li><a href="#idea">Idea</a></li>
+    <li><a href="#method">Method</a></li>
+    <li><a href="#results">Results</a></li>
+    <li><a href="#bench">Benchmark</a></li>
+    <li><a href="#paper">Figures</a></li>
+    <li><a href="#cite">Citation</a></li>
+  </ul>
+</div></nav>
+
+<header class="hero" id="top">
+  <div class="scene" aria-hidden="true"><div class="wall"><div class="wcol"><img src="static/wall/w00.jpg" alt="" loading="eager"><img src="static/wall/w03.jpg" alt="" loading="eager"><img src="static/wall/w06.jpg" alt="" loading="eager"><img src="static/wall/w09.jpg" alt="" loading="eager"><img src="static/wall/w12.jpg" alt="" loading="eager"><img src="static/wall/w15.jpg" alt="" loading="eager"><img src="static/wall/w18.jpg" alt="" loading="eager"><img src="static/wall/w21.jpg" alt="" loading="eager"><img src="static/wall/w00.jpg" alt="" loading="eager"><img src="static/wall/w03.jpg" alt="" loading="eager"><img src="static/wall/w06.jpg" alt="" loading="eager"><img src="static/wall/w09.jpg" alt="" loading="eager"><img src="static/wall/w12.jpg" alt="" loading="eager"><img src="static/wall/w15.jpg" alt="" loading="eager"><img src="static/wall/w18.jpg" alt="" loading="eager"><img src="static/wall/w21.jpg" alt="" loading="eager"></div><div class="wcol"><img src="static/wall/w01.jpg" alt="" loading="eager"><img src="static/wall/w04.jpg" alt="" loading="eager"><img src="static/wall/w07.jpg" alt="" loading="eager"><img src="static/wall/w10.jpg" alt="" loading="eager"><img src="static/wall/w13.jpg" alt="" loading="eager"><img src="static/wall/w16.jpg" alt="" loading="eager"><img src="static/wall/w19.jpg" alt="" loading="eager"><img src="static/wall/w22.jpg" alt="" loading="eager"><img src="static/wall/w01.jpg" alt="" loading="eager"><img src="static/wall/w04.jpg" alt="" loading="eager"><img src="static/wall/w07.jpg" alt="" loading="eager"><img src="static/wall/w10.jpg" alt="" loading="eager"><img src="static/wall/w13.jpg" alt="" loading="eager"><img src="static/wall/w16.jpg" alt="" loading="eager"><img src="static/wall/w19.jpg" alt="" loading="eager"><img src="static/wall/w22.jpg" alt="" loading="eager"></div><div class="wcol"><img src="static/wall/w02.jpg" alt="" loading="eager"><img src="static/wall/w05.jpg" alt="" loading="eager"><img src="static/wall/w08.jpg" alt="" loading="eager"><img src="static/wall/w11.jpg" alt="" loading="eager"><img src="static/wall/w14.jpg" alt="" loading="eager"><img src="static/wall/w17.jpg" alt="" loading="eager"><img src="static/wall/w20.jpg" alt="" loading="eager"><img src="static/wall/w23.jpg" alt="" loading="eager"><img src="static/wall/w02.jpg" alt="" loading="eager"><img src="static/wall/w05.jpg" alt="" loading="eager"><img src="static/wall/w08.jpg" alt="" loading="eager"><img src="static/wall/w11.jpg" alt="" loading="eager"><img src="static/wall/w14.jpg" alt="" loading="eager"><img src="static/wall/w17.jpg" alt="" loading="eager"><img src="static/wall/w20.jpg" alt="" loading="eager"><img src="static/wall/w23.jpg" alt="" loading="eager"></div></div></div>
+  <div class="hero-layout"><div class="hero-content">
+    <h1 style="margin:0"><span class="wordmark"><img src="static/logo.svg" alt="DynaMiner" width="1105" height="275"></span>
+      <span class="title">Online Dynamic Spatial Reasoning<br>by <span class="accent">Querying a Lightweight Kinematic Table</span></span></h1>
+    <div class="authors">
+      <div><span>Jiaqi Mao<sup>1,*,‡</sup></span><span>Yueru Luo<sup>1,*</sup></span><span>Xiaoyu Ye<sup>1,*</sup></span><span>Junjie Wang<sup>1</sup></span><span>Qiwei Liang<sup>2</sup></span><span>Tsung-Hui Chang<sup>1</sup></span></div>
+      <div><span>Chun-Mei Feng<sup>3</sup></span><span>Bingbing Liu<sup>4</sup></span><span>Xu Yan<sup>4,†</sup></span><span>Zhen Li<sup>1,†</sup></span></div>
+    </div>
+    <p class="notes" style="margin-bottom:0"><span>* Equal contribution</span><span>‡ Project lead</span><span>† Corresponding authors</span></p>
+    <p class="affil" style="margin-bottom:0"><span><sup>1</sup> CUHK-Shenzhen</span><span><sup>2</sup> HKUST (Guangzhou)</span><span><sup>3</sup> Tongji University</span><span><sup>4</sup> Huawei Technologies Ltd.</span></p>
+    <!-- TODO: add the other institution logos to static/logos/ and list them here. -->
+    <div class="logos"><img src="static/logos/cuhksz.png" alt="The Chinese University of Hong Kong, Shenzhen"></div>
+    <!-- TODO: put the real links in href, set aria-disabled="false" and delete the <em> tags. -->
+    <div class="btns">
+      <a class="btn paper" href="#" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span>arXiv</span><em>soon</em></a>
+      <a class="btn code" href="#" aria-disabled="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.3 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg><span>Code</span><em>soon</em></a>
+      <a class="btn data" href="#" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.66 3.13 3 7 3s7-1.34 7-3V6M5 12v6c0 1.66 3.13 3 7 3s7-1.34 7-3v-6"/></svg><span>OnDyn-Bench</span><em>soon</em></a>
+    </div>
+  </div></div>
+</header>
+
+<section id="live" style="padding-bottom:0"><div class="wrap">
+  <div class="head rv"><div class="num">Live example</div><h2>A question arrives.<br><span>The table answers.</span></h2></div>
+  <div class="demo rv" id="demo">
+    <div class="demo-top">
+      <div class="lbl">Real tool-call chains from the evaluation logs</div>
+      <div class="pills" id="expills"></div>
+    </div>
+    <div class="demo-grid">
+      <div>
+        <div class="stage" id="stage"><div class="clock" id="clock"></div></div>
+        <div class="strip" id="strip"></div>
+        <div class="qa">
+          <div class="tag" id="qtag"></div>
+          <p id="qtext"></p>
+          <div class="opts" id="opts"></div>
+        </div>
+      </div>
+      <div class="console">
+        <div class="console-h"><span>DynaMiner queries its table</span><button class="replay" id="replay">Replay</button></div>
+        <div class="console-b" id="con"></div>
+      </div>
+    </div>
+    <div class="demo-foot">Boxes are drawn for illustration only: the model receives clean frames and locates each object by the coordinates in the question. Lengths in the table have no metric unit.</div>
+  </div>
+</div></section>
+
+<section id="idea"><div class="wrap">
+  <div class="idea">
+    <div class="rv">
+      <div class="num">01 / Idea</div>
+      <h2>Store the states.<br><span>Query the dynamics.</span></h2>
+      <p class="lead">An agent that perceives the world as a video stream must reason, at any moment, about how the objects around it and the agent itself move.</p>
+      <p class="body">Streaming models keep a long stream in memory, but for events or static space. Dynamic spatial models capture such motion, but only offline on a complete clip. Online, complex dynamics resist compression, and the dynamics needed at any moment are drowned in an ever-growing memory.</p>
+      <p class="body">DynaMiner records <b>only the states</b> of a stream and derives <b>the dynamics it needs</b> by querying them.</p>
+    </div>
+    <figure class="fig rv">
+      <div class="pic"><img src="static/Figure1.png" alt="Paradigm comparison between existing models and DynaMiner"></div>
+      <figcaption>Existing paradigms against DynaMiner: a compact table of states, queried on demand.</figcaption>
+    </figure>
+  </div>
+</div></section>
+
+<section id="method" class="tint"><div class="wrap">
+  <div class="head rv">
+    <div class="num">02 / Method</div>
+    <h2>One row per second.<br><span>Seven tools to read it.</span></h2>
+    <p class="lead">Two components run at the same time. Perception modules append rows to the table in the background, and the VLM queries the rows written so far whenever a question arrives.</p>
+  </div>
+  <figure class="fig rv">
+    <div class="cap-t">DynaMiner overview</div>
+    <div class="pic wide"><img src="static/Figure2.png" alt="Overview of DynaMiner"></div>
+    <figcaption>(a) Three frozen perception modules fill the table online. (b) The Lightweight Kinematic Table stores poses, not dynamics. (c) Tool-Interleaved Table Querying: the VLM interleaves thoughts with tool calls. (d) Table-Grounded Chain Supervision.</figcaption>
+  </figure>
+
+  <div class="trio">
+    <div class="tc a rv">
+      <div class="row1"><span>01</span><span>LKT</span></div>
+      <h3>Recording.</h3>
+      <p>The Lightweight Kinematic Table adds one row per time step: 11 numbers for the camera and 13 for each object, all in one world frame. It stores no kinematic quantity.</p>
+      <div class="viz">
+        <div class="mt">
+          <div class="h">t</div><div class="h">camera</div><div class="h">obj1</div><div class="h">obj2</div>
+          <div class="t">17 s</div><div class="c"></div><div class="o"></div><div class="o gap"></div>
+          <div class="t">18 s</div><div class="c"></div><div class="o"></div><div class="o"></div>
+          <div class="t">19 s</div><div class="c"></div><div class="o"></div><div class="o"></div>
+          <div class="t">20 s</div><div class="c new"></div><div class="o new"></div><div class="o new"></div>
+        </div>
+        <small>A cell stays empty when an object is not detected.</small>
+      </div>
+    </div>
+    <div class="tc b rv">
+      <div class="row1"><span>02</span><span>TITQ</span></div>
+      <h3>Querying.</h3>
+      <p>Tool-Interleaved Table Querying lets the VLM decide each query after seeing the result of the previous one, so only the values it asks for enter its context.</p>
+      <div class="viz">
+        <div class="tg">
+          <div class="g">Find</div><div class="chips"><span class="chip">find</span></div>
+          <div class="g">Compute</div><div class="chips"><span class="chip">relation</span><span class="chip">motion</span><span class="chip">heading</span><span class="chip">turn</span></div>
+          <div class="g">Summarize</div><div class="chips"><span class="chip">segment</span><span class="chip">compare</span></div>
+        </div>
+        <small>At most four rounds of calls, then the answer.</small>
+      </div>
+    </div>
+    <div class="tc c rv">
+      <div class="row1"><span>03</span><span>Supervision</span></div>
+      <h3>Grounding.</h3>
+      <p>Training chains are executed on the table that the perception modules actually build, while the answers stay the ground truth. The VLM learns to call the tools and to fall back on the frames.</p>
+      <div class="viz">
+        <div class="sb"><i style="width:40%;background:#7b5cf0"></i><i style="width:15.8%;background:#b3a2f7"></i><i style="width:39.2%;background:#d9d1fb"></i><i style="width:5%;background:#ece8f6"></i></div>
+        <div class="lg">
+          <div><i style="background:#7b5cf0"></i>Returned values support the answer<b>40.0%</b></div>
+          <div><i style="background:#b3a2f7"></i>They point to another option<b>15.8%</b></div>
+          <div><i style="background:#d9d1fb"></i>Entity or value missing<b>39.2%</b></div>
+        </div>
+        <small>Share of the training chains of OnDyn-Chain.</small>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="results" class="dark"><div class="wrap">
+  <div class="rv">
+    <div class="num">03 / Results</div>
+    <h2>Highest accuracy<br><span>on three benchmarks.</span></h2>
+    <div><div class="pills" id="rpills"></div></div>
+  </div>
+  <div class="panel rv">
+    <div>
+      <div class="k" id="rk"></div>
+      <h3 id="rname"></h3>
+      <div class="big" id="rbig"></div>
+      <p id="rdesc"></p>
+    </div>
+    <div class="bars">
+      <div class="ax"><span>0</span><span>50</span><span>100</span></div>
+      <div id="rbars"></div>
+    </div>
+  </div>
+
+  <div class="duo">
+    <div class="dcard rv">
+      <div class="k" style="font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--night-muted)">Long streams</div>
+      <h4>Accuracy holds as the stream grows to one hour.</h4>
+      <p>We prepend 1, 10 and 60 minutes of other videos to each video of OnDyn-Bench and keep the questions unchanged. StreamForest and Stream3D-VLM are fine-tuned on our first-stage training data.</p>
+      <svg viewBox="0 0 520 180" width="100%" role="img" aria-label="Accuracy against prepended video length">
+        <g font-family="JetBrains Mono, monospace" font-size="10" fill="#5d7084"><g stroke="#2a3746" stroke-width="1"><line x1="44" y1="20" x2="500" y2="20"/><line x1="44" y1="50" x2="500" y2="50"/><line x1="44" y1="80" x2="500" y2="80"/><line x1="44" y1="110" x2="500" y2="110"/><line x1="44" y1="140" x2="500" y2="140"/></g><text x="34" y="23" text-anchor="end">75</text><text x="34" y="53" text-anchor="end">70</text><text x="34" y="83" text-anchor="end">65</text><text x="34" y="113" text-anchor="end">60</text><text x="34" y="143" text-anchor="end">55</text><text x="70" y="172" text-anchor="middle">Original</text><text x="207" y="172" text-anchor="middle">+1 min</text><text x="343" y="172" text-anchor="middle">+10 min</text><text x="480" y="172" text-anchor="middle">+60 min</text></g>
+        <polyline fill="none" stroke="#6d8196" stroke-width="2" points="70,90.8 207,126.2 343,131.6 480,138.2"/>
+        <polyline fill="none" stroke="#8ea6bf" stroke-width="2" stroke-dasharray="5 4" points="70,68.0 207,87.2 343,101.6 480,107.0"/>
+        <polyline fill="none" stroke="#7fe6d0" stroke-width="2.6" points="70,41.0 207,40.4 343,39.2 480,42.2"/>
+        <g fill="#1b2632" stroke-width="2"><g stroke="#6d8196"><circle cx="70" cy="90.8" r="3.4"/><circle cx="207" cy="126.2" r="3.4"/><circle cx="343" cy="131.6" r="3.4"/><circle cx="480" cy="138.2" r="3.4"/></g><g stroke="#8ea6bf"><circle cx="70" cy="68.0" r="3.4"/><circle cx="207" cy="87.2" r="3.4"/><circle cx="343" cy="101.6" r="3.4"/><circle cx="480" cy="107.0" r="3.4"/></g><g stroke="#7fe6d0"><circle cx="70" cy="41.0" r="3.8"/><circle cx="207" cy="40.4" r="3.8"/><circle cx="343" cy="39.2" r="3.8"/><circle cx="480" cy="42.2" r="3.8"/></g></g>
+        <g font-family="JetBrains Mono, monospace" font-size="10.5"><g fill="#e8edf2"><text x="70" y="31.0" text-anchor="middle">71.5</text><text x="207" y="30.4" text-anchor="middle">71.6</text><text x="343" y="29.2" text-anchor="middle">71.8</text><text x="480" y="32.2" text-anchor="middle">71.3</text></g><g fill="#8ea6bf"><text x="70" y="59.0" text-anchor="middle">67.0</text><text x="207" y="78.2" text-anchor="middle">63.8</text><text x="343" y="92.6" text-anchor="middle">61.4</text><text x="480" y="98.0" text-anchor="middle">60.5</text></g><g fill="#6d8196"><text x="70" y="107.8" text-anchor="middle">63.2</text><text x="207" y="143.2" text-anchor="middle">57.3</text><text x="343" y="148.6" text-anchor="middle">56.4</text><text x="480" y="155.2" text-anchor="middle">55.3</text></g></g>
+      </svg>
+      <div class="legend"><span><i style="background:#7fe6d0"></i>DynaMiner</span><span><i style="background:#8ea6bf"></i>StreamForest</span><span><i style="background:#6d8196"></i>Stream3D-VLM</span></div>
+    </div>
+    <div class="dcard rv">
+      <div class="k" style="font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--night-muted)">Efficiency</div>
+      <h4>Nearly constant cost.</h4>
+      <p>Querying only the needed cells keeps the context of the VLM nearly constant from about 20 seconds to one hour of stream, on a single 32&nbsp;GB V100.</p>
+      <div class="tiles">
+        <div class="tile"><b>0.27<small>MB</small></b><span>table storage per hour of stream</span></div>
+        <div class="tile"><b>707–722</b><span>prefix tokens of the VLM</span></div>
+        <div class="tile"><b>18.6<small>GB</small></b><span>peak GPU memory at one hour</span></div>
+        <div class="tile"><b>0.86<small>s</small></b><span>time to first token, final round</span></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="bench"><div class="wrap">
+  <div class="head rv">
+    <div class="num">04 / Data engine and benchmark</div>
+    <h2>Five quantities.<br><span>The past and the near future.</span></h2>
+    <p class="lead">OnDyn-Engine turns videos into question-answer pairs and tool-call chains for training, and into the verified OnDyn-Bench on held-out videos, where both the objects and the camera move.</p>
+  </div>
+  <div class="statrow rv">
+    <div><b>1,500</b><span>verified questions in OnDyn-Bench</span></div>
+    <div><b>520</b><span>held-out videos, eight kinds of scenes</span></div>
+    <div><b>10K</b><span>question-answer pairs in OnDyn-QA</span></div>
+    <div><b>70K</b><span>tool-call chain samples in OnDyn-Chain</span></div>
+  </div>
+  <div class="matrix rv">
+    <div class="mrow hd"><div>Kinematic quantity</div><div class="hd-b">Backward · the past 2 to 20 seconds</div><div class="hd-p">Predict · the next two seconds</div></div>
+    <div class="mrow"><div class="q">Distance</div><div>Did A and B get closer or farther apart?</div><div>Will A and B get closer or farther apart?</div></div>
+    <div class="mrow"><div class="q">Relative Direction</div><div>On which side of B was A?</div><div>In which direction will A move?</div></div>
+    <div class="mrow"><div class="q">Speed Comparison</div><div>Which of the two moved faster?</div><div>Which of the two will move faster?</div></div>
+    <div class="mrow"><div class="q">Position</div><div>In which part of the current view, or outside it, was A?</div><div>In which part of the current view, or outside it, will A be?</div></div>
+    <div class="mrow"><div class="q">Orientation</div><div>Which way was A facing?</div><div>Which way will A be facing?</div></div>
+  </div>
+  <figure class="fig rv">
+    <div class="cap-t">OnDyn-Engine</div>
+    <div class="pic wide"><img src="static/Figure3.png" alt="OnDyn-Engine pipeline"></div>
+    <figcaption>(1) Offline annotation recovers the kinematic states, and rules mine Backward and Predict questions. (2) The recipe of a question unfolds into tool calls executed on the table built online. (3) Blind MLLM answering and human review verify the questions of OnDyn-Bench.</figcaption>
+  </figure>
+</div></section>
+
+<section id="paper" class="tint"><div class="wrap">
+  <div class="head rv">
+    <div class="num">05 / From the paper</div>
+    <h2>Questions, chains<br><span>and comparisons.</span></h2>
+  </div>
+  <div class="rv">
+    <div class="gtabs" id="gtabs"></div>
+    <figure class="fig">
+      <div class="pic wide"><img id="gimg" src="static/supp_examples.png" alt=""></div>
+      <figcaption id="gcap"></figcaption>
+    </figure>
+  </div>
+</div></section>
+
+<section id="cite"><div class="wrap">
+  <div class="cite">
+    <div class="rv">
+      <div class="num">06 / Citation</div>
+      <h2>Build on<br><span>DynaMiner.</span></h2>
+      <p class="body">If you find the method, OnDyn-Engine or OnDyn-Bench useful, please cite the paper.</p>
+    </div>
+    <div class="bib rv">
+      <div class="bib-h"><span>BibTeX</span><button id="copy">Copy</button></div>
+<pre id="bibtex">@article{mao2026dynaminer,
+  title  = {{DynaMiner}: Online Dynamic Spatial Reasoning by
+            Querying a Lightweight Kinematic Table},
+  author = {Mao, Jiaqi and Luo, Yueru and Ye, Xiaoyu and
+            Wang, Junjie and Liang, Qiwei and Chang, Tsung-Hui and
+            Feng, Chun-Mei and Liu, Bingbing and Yan, Xu and
+            Li, Zhen},
+  year   = {2026},
+  note   = {Preprint}
+}</pre>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><span>DynaMiner · Online Dynamic Spatial Reasoning</span><span>The Chinese University of Hong Kong, Shenzhen</span></div></footer>
+
+<div class="lb" id="lb"><img alt=""></div>
+
+<script src="static/chains.js"></script>
+<script>
+const $=s=>document.querySelector(s), el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const esc=s=>s.replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m]));
+
+/* ---------- demo: real chains ---------- */
+(function(){
+  const C=window.CHAINS||[]; if(!C.length) return;
+  const SHORT={'Distance':'Distance','Relative Direction':'Direction','Speed Comparison':'Speed','Position':'Position','Orientation':'Orientation'};
+  const pills=$('#expills'), stage=$('#stage'), strip=$('#strip'), con=$('#con');
+  let timers=[], cur=0;
+  const later=(f,ms)=>timers.push(setTimeout(f,ms));
+  C.forEach((c,i)=>{const b=el('button','pill',SHORT[c.quantity]+' · '+(c.mode==='Backward'?'past':'future'));b.onclick=()=>show(i);pills.appendChild(b);});
+  function setFrame(i){
+    stage.querySelectorAll('img').forEach((m,j)=>m.classList.toggle('on',j===i));
+    strip.querySelectorAll('button').forEach((m,j)=>m.classList.toggle('on',j===i));
+    const c=C[cur], last=i===c.frames.length-1;
+    $('#clock').textContent = last ? 't = '+c.t+' s · query time' : c.frames[i].label+' before the query';
+    stage.querySelectorAll('.box').forEach(b=>b.classList.toggle('on',last));
+  }
+  function show(i){
+    timers.forEach(clearTimeout); timers=[]; cur=i; const c=C[i];
+    [...pills.children].forEach((b,j)=>b.classList.toggle('on',j===i));
+    stage.querySelectorAll('img,.box').forEach(e=>e.remove()); strip.innerHTML='';
+    c.frames.forEach((f,j)=>{
+      const im=el('img'); im.src=f.src; im.alt=''; stage.insertBefore(im,stage.firstChild);
+      const b=el('button','',`<img src="${f.src}" alt=""><span>${f.label}</span>`); b.onclick=()=>setFrame(j); strip.appendChild(b);
+    });
+    // insertBefore reverses the order; restore it
+    [...stage.querySelectorAll('img')].reverse().forEach(im=>stage.insertBefore(im,$('#clock')));
+    c.boxes.forEach((bx,j)=>{
+      const d=el('div','box'+(j?' b2':''),`<b>${j?'B':'A'}</b>`);
+      d.style.cssText=`left:${bx[0]/6.4}%;top:${bx[1]/3.6}%;width:${(bx[2]-bx[0])/6.4}%;height:${(bx[3]-bx[1])/3.6}%`;
+      stage.appendChild(d);
+    });
+    $('#qtag').textContent=c.quantity+' · '+c.mode+' · asked at t = '+c.t+' s';
+    let k=0; $('#qtext').innerHTML=esc(c.question).replace(/\[\d+, \d+, \d+, \d+\]/g,m=>`<code class="${k++?'c2':''}">${m}</code>`);
+    const opts=$('#opts'); opts.innerHTML=''; c.options.forEach(o=>opts.appendChild(el('span','opt',esc(o))));
+    con.innerHTML='';
+    const steps=[];
+    c.rounds.forEach((r,j)=>{
+      const s=el('div','step',`<div class="rn">ROUND ${j+1} · QUERY</div><div class="th">${esc(r.thought)}</div>`+
+        r.calls.map(x=>`<div class="call">${esc(x)}</div>`).join('')+`<div class="ret">${esc(r.results.join('\n'))}</div>`);
+      con.appendChild(s); steps.push(s);
+    });
+    const f=el('div','step final',`<div class="rn">ROUND ${c.rounds.length+1} · ANSWER</div><div class="th">${esc(c.final)}</div>
+      <div class="verdict"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Answers ${c.answer} · matches the ground truth</div>`);
+    con.appendChild(f); steps.push(f);
+    con.scrollTop=0;
+    setFrame(0);
+    const n=c.frames.length;
+    for(let j=1;j<n;j++) later(()=>setFrame(j),j*800);
+    let t=n*800+200;
+    steps.forEach((s,j)=>{ later(()=>{s.classList.add('on'); con.scrollTo({top:s.offsetTop-60,behavior:'smooth'});},t); t+=1500; });
+    later(()=>{[...opts.children].forEach(o=>{ if(o.textContent.startsWith(c.gt+'.')) o.classList.add('hit'); });},t-1100);
+  }
+  $('#replay').onclick=()=>show(cur);
+  let started=false;
+  new IntersectionObserver((es,ob)=>{ if(es[0].isIntersecting&&!started){started=true;show(6<C.length?6:0);ob.disconnect();} },{threshold:.25}).observe($('#demo'));
+  // render the first state immediately so the panel is never empty
+  show(6<C.length?6:0); timers.forEach(clearTimeout); timers=[]; con.querySelectorAll('.step').forEach(s=>s.classList.remove('on'));
+})();
+
+/* ---------- results ---------- */
+(function(){
+  const R=[
+    {tab:'OnDyn-Bench',k:'Overall accuracy (%)',name:'OnDyn-Bench',v:'71.5',
+     d:'1,500 questions on 520 videos. Every model receives frames at 1 FPS up to the query time and no frame after it. Random guessing scores 28.3.',
+     rows:[['DynaMiner',71.5,1],['Gemini 4 Argon',60.1],['GPT-6 Astra',59.3],['Qwen3-VL-8B, Stage 1 Only',54.1],['Qwen3.5 (27B)',47.0],['InternVL3.5 (38B)',43.3],['Qwen3-VL (32B)',41.7],['VST',37.5],['StreamForest',35.5],['StreamingVLM',34.8],['SpatialLadder',33.5],['GSM',33.0],['GeoSR',33.0],['Flash-VStream',32.5],['Spatial-TTT',30.7],['Stream3D-VLM',28.7],['Spatial-MLLM',28.0]]},
+    {tab:'DSR-Bench',k:'Overall accuracy (%)',name:'DSR-Bench',v:'68.3',
+     d:'DynaMiner is evaluated in the streaming setting, with each question asked at the end of the span it refers to; baseline results are reproduced from prior work. DynaMiner and GSM both train on DSR-Train.',
+     rows:[['DynaMiner',68.3,1],['GeoSR',66.1],['GSM',58.9],['VG-LLM',38.4],['Gemini-2.5-Pro',31.7],['VLM-3R',31.4],['Qwen3-VL-Instruct',31.1],['GPT-5',30.8],['Qwen2.5-VL',29.9],['InternVL3.5',26.7]]},
+    {tab:'OVO-S-Bench L1.3',k:'Accuracy (%)',name:'OVO-S-Bench · Dynamic Spatial Perception',v:'61.2',
+     d:'The L1.3 subset of OVO-S-Bench, a streaming benchmark developed independently of OnDyn-Bench. Each baseline is the best of its model type reported by the benchmark.',
+     rows:[['DynaMiner',61.2,1],['Gemini-3.1-Pro',55.9],['Qwen3-VL (235B)',50.9],['FluxMem',42.9],['RoboBrain2.5-NV',42.5],['VST',41.1],['StreamForest',35.5]]}
+  ];
+  const pills=$('#rpills'), bars=$('#rbars');
+  function show(i){
+    const r=R[i];
+    [...pills.children].forEach((b,j)=>b.classList.toggle('on',j===i));
+    $('#rk').textContent=r.k; $('#rname').textContent=r.name; $('#rbig').innerHTML=r.v+'<sup>%</sup>'; $('#rdesc').textContent=r.d;
+    bars.innerHTML=r.rows.map(x=>`<div class="br${x[2]?' us':''}"><div class="n" title="${x[0]}">${x[0]}</div><div class="tr"><i data-w="${x[1]}"></i></div><div class="v">${x[1].toFixed(1)}</div></div>`).join('');
+    requestAnimationFrame(()=>requestAnimationFrame(()=>bars.querySelectorAll('i').forEach(e=>e.style.width=e.dataset.w+'%')));
+  }
+  R.forEach((r,i)=>{const b=el('button','pill',r.tab);b.onclick=()=>show(i);pills.appendChild(b);});
+  show(0);
+})();
+
+/* ---------- gallery ---------- */
+(function(){
+  const G=[
+    ['Example questions','static/supp_examples.png','One question per task. Each row is one kinematic quantity, with the Backward question on the left and the Predict question on the right. Times are relative to the query frame, outlined in purple.'],
+    ['Tool-call chains','static/supp_chains.png','Two complete tool-call chains of DynaMiner. Thoughts, calls and returned values are copied from the evaluation logs.'],
+    ['Comparison','static/supp_compare.png','Two questions that DynaMiner answers correctly from the table while Gemini 4 Argon and StreamForest answer incorrectly.'],
+    ['Benchmark statistics','static/supp_stats.png','Statistics of OnDyn-Bench. Dashed lines mark medians.'],
+    ['Efficiency','static/efficiency.png','Storage, peak GPU memory, time to first token and prefix tokens against the length of the stream, on a single 32 GB V100.']
+  ];
+  const tabs=$('#gtabs');
+  function show(i){[...tabs.children].forEach((b,j)=>b.classList.toggle('on',j===i));$('#gimg').src=G[i][1];$('#gimg').alt=G[i][0];$('#gcap').textContent=G[i][2];}
+  G.forEach((g,i)=>{const b=el('button','gtab',g[0]);b.onclick=()=>show(i);tabs.appendChild(b);});
+  show(0);
+})();
+
+/* ---------- chrome ---------- */
+document.querySelectorAll('.pic img').forEach(im=>im.parentElement.addEventListener('click',()=>{const lb=$('#lb');lb.querySelector('img').src=im.src;lb.classList.add('on');}));
+$('#lb').onclick=function(){this.classList.remove('on')};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#lb').classList.remove('on')});
+$('#copy').onclick=function(){navigator.clipboard.writeText($('#bibtex').textContent).then(()=>{this.textContent='Copied';setTimeout(()=>this.textContent='Copy',1600);});};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.08,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+const links=[...document.querySelectorAll('nav ul a')], secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+function spy(){
+  $('#nav').classList.toggle('stuck',scrollY>8);
+  let k=0; secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<innerHeight*.35)k=i;});
+  links.forEach((a,i)=>a.classList.toggle('on',i===k));
+}
+addEventListener('scroll',spy,{passive:true}); spy();
+</script>
+</body>
+</html>
