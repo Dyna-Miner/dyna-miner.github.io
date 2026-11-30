@@ -8,7 +8,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%234a40e0%27/%3E%3Ctext x=%2716%27 y=%2723%27 font-family=%27Arial,sans-serif%27 font-weight=%27700%27 font-size=%2720%27 text-anchor=%27middle%27 fill=%27white%27%3ED%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
   --paper:#faf7f1; --card:#ffffff; --ink:#1c1a24; --ink2:#49445a; --muted:#7c768c; --faint:#aaa4b6; --line:#e9e3d8;
@@ -30,7 +30,7 @@ button{font:inherit;color:inherit}
 nav{position:sticky;top:0;z-index:30;background:rgba(250,247,241,.86);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
 nav.stuck{border-color:var(--line)}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;max-width:1480px}
-.brand{font-weight:700;font-size:19px;letter-spacing:-.045em;text-decoration:none;color:var(--ink)}
+.brand{font-family:"Bricolage Grotesque",var(--sans);font-weight:800;font-size:21px;letter-spacing:-.035em;text-decoration:none;color:var(--ink)}
 nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;font-size:14px;color:var(--muted)}
 nav ul a{text-decoration:none;padding:6px 0;position:relative;transition:color .2s}
 nav ul a:hover,nav ul a.on{color:var(--ink)}
@@ -40,7 +40,8 @@ nav ul a.on::after{content:"";position:absolute;left:50%;bottom:-3px;width:4px;h
 .hero{position:relative;isolation:isolate;display:grid;align-items:center;min-height:calc(100vh - 64px);min-height:calc(100dvh - 64px);padding:40px 0;background:var(--paper);overflow:hidden}
 .hero-layout{width:min(1480px,calc(100% - 96px));margin:0 auto}
 .hero-content{width:55%;max-width:780px;text-align:center}
-.wordmark{display:block;font-weight:700;font-size:clamp(54px,6.4vw,92px);line-height:1;letter-spacing:-.06em;color:var(--ink);margin:0 auto 22px}
+.wordmark{display:block;font-family:"Bricolage Grotesque",var(--sans);font-weight:800;font-size:clamp(58px,7vw,104px);line-height:1;letter-spacing:-.045em;color:var(--ink);margin:0 auto 20px}
+.wordmark b{display:inline-block;font-weight:inherit}
 .title{display:block;font-size:clamp(22px,2.1vw,31px);line-height:1.34;font-weight:600;letter-spacing:-.03em;margin:0}
 .title .accent{color:#4a40e0}
 .authors{margin-top:44px;font-size:14px;font-weight:500;line-height:1.7;display:flex;flex-direction:column;gap:10px}
@@ -65,8 +66,7 @@ sup{font-size:.66em;color:#4a40e0;margin-left:2px}
 .mc{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 24px 50px -34px rgba(28,26,36,.45)}
 .mlabel{font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mframe{position:relative;aspect-ratio:16/10;border-radius:10px;overflow:hidden;background:#000}
-.mframe img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
-.mframe img.on{opacity:1}
+.mframe video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .mbox{position:absolute;border:2px solid #ffc94d;border-radius:3px;opacity:0;transition:opacity .4s;box-shadow:0 0 0 1px rgba(0,0,0,.3)}
 .mbox.on{opacity:1}
 .mclock{position:absolute;left:7px;top:7px;font:500 10px var(--mono);color:#fff;background:rgba(15,13,20,.66);padding:3px 7px;border-radius:999px}
@@ -121,53 +121,50 @@ sup{font-size:.66em;color:#4a40e0;margin-left:2px}
 }
 
 /* demo */
-.demo{background:var(--night);color:var(--night-ink);border-radius:28px;padding:26px;margin-top:8px;box-shadow:0 40px 80px -50px rgba(22,20,29,.55)}
+.demo{--night:var(--paper);--night2:#fff;--night-line:var(--line);--night-ink:var(--ink);--night-muted:var(--muted);background:var(--night);color:var(--night-ink);border:1px solid var(--line);border-radius:28px;padding:26px;margin-top:8px;box-shadow:0 40px 70px -56px rgba(28,26,36,.4)}
 .demo-top{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin-bottom:20px}
-.demo *{scrollbar-width:thin;scrollbar-color:#3a3550 transparent}
+.demo *{scrollbar-width:thin;scrollbar-color:#cfc8ba transparent}
 .demo .pills{border:0;padding:0;gap:6px;border-radius:0}
 .demo .pill{font-size:12.5px;padding:6px 13px;border:1px solid var(--night-line)}
-.demo .pill.on{border-color:#ffe7ad}
+.demo .pill.on{border-color:var(--ink)}
 .demo-top .lbl{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--night-muted)}
 .pills{display:flex;flex-wrap:wrap;gap:4px;padding:4px;border:1px solid var(--night-line);border-radius:999px}
 .pill{border:0;background:transparent;color:var(--night-muted);padding:7px 14px;border-radius:999px;font-size:13px;cursor:pointer;transition:all .2s;white-space:nowrap}
 .pill:hover{color:var(--night-ink)}
-.pill.on{background:#ffe7ad;color:#3d2a00}
+.pill.on{background:var(--ink);color:#fff}
 .demo-grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:22px}
 .demo-grid>*,.panel>*,.duo>*,.idea>*,.cite>*,.trio>*{min-width:0}
 .stage{position:relative;border-radius:16px;overflow:hidden;background:#000;aspect-ratio:16/9}
-.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s}
-.stage img.on{opacity:1}
+.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vbar{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.25)}
+.vbar i{display:block;height:100%;width:0;background:#ffc94d}
+.speed{position:absolute;right:12px;top:12px;font:500 11px var(--mono);background:rgba(10,14,20,.7);padding:4px 9px;border-radius:999px;color:#fff}
 .box{position:absolute;border:2px solid #ffc94d;border-radius:4px;box-shadow:0 0 0 1px rgba(0,0,0,.35);opacity:0;transition:opacity .4s}
 .box.b2{border-color:#b7abff}
 .box.on{opacity:1}
 .box b{position:absolute;left:-2px;top:-20px;font:500 10.5px var(--mono);background:#ffc94d;color:#3d2a00;padding:1px 6px;border-radius:4px 4px 4px 0}
 .box.b2 b{background:#b7abff;color:#1c1550}
 .clock{position:absolute;left:12px;top:12px;font:500 11.5px var(--mono);background:rgba(10,14,20,.7);backdrop-filter:blur(6px);padding:4px 9px;border-radius:999px;color:#fff}
-.strip{display:flex;gap:8px;margin-top:10px}
-.strip button{flex:1;border:0;padding:0;background:none;cursor:pointer;text-align:left}
-.strip img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;opacity:.42;outline:2px solid transparent;outline-offset:-2px;transition:all .3s}
-.strip .on img{opacity:1;outline-color:#ffe7ad}
-.strip span{display:block;font:400 10.5px var(--mono);color:var(--night-muted);margin-top:5px}
 .qa{margin-top:18px}
 .qa .tag{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--night-muted)}
 .qa p{font-size:17px;line-height:1.5;margin:8px 0 14px;font-weight:500;letter-spacing:-.012em}
-.qa p code{font:400 .72em var(--mono);color:#ffd685;background:rgba(255,201,77,.14);padding:2px 6px;border-radius:5px;white-space:nowrap}
-.qa p code.c2{color:#c4baff;background:rgba(183,171,255,.14)}
+.qa p code{font:500 .72em var(--mono);color:#96590a;background:rgba(233,138,18,.16);padding:2px 6px;border-radius:5px;white-space:nowrap}
+.qa p code.c2{color:#3a31b8;background:rgba(74,64,224,.1)}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
 .opt{font-size:13px;padding:6px 12px;border:1px solid var(--night-line);border-radius:999px;color:var(--night-muted);transition:all .4s}
 .opt.hit{background:#ffe7ad;border-color:#ffe7ad;color:#3d2a00}
 .console{background:var(--night2);border:1px solid var(--night-line);border-radius:16px;display:flex;flex-direction:column;min-height:0}
 .console-h{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--night-line);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--night-muted)}
 .replay{border:1px solid var(--night-line);background:none;border-radius:999px;padding:4px 11px;font-size:11.5px;letter-spacing:0;text-transform:none;color:var(--night-muted);cursor:pointer}
-.replay:hover{color:var(--night-ink);border-color:#3f3a55}
+.replay:hover{color:var(--night-ink);border-color:var(--ink)}
 .console-b{padding:16px;overflow:auto;flex:1;max-height:520px}
 .step{opacity:0;transform:translateY(6px);transition:opacity .45s,transform .45s;margin-bottom:16px}
 .step.on{opacity:1;transform:none}
 .step .rn{font:500 10.5px var(--mono);color:var(--night-muted);letter-spacing:.08em;margin-bottom:6px}
-.step .th{font-size:14px;line-height:1.55;color:#d5d0e0;margin-bottom:8px}
-.call{font:500 12.5px/1.5 var(--mono);background:rgba(122,92,240,.2);border:1px solid rgba(183,171,255,.3);color:#cbc3ff;border-radius:8px;padding:7px 10px;margin-top:6px;overflow-wrap:anywhere}
+.step .th{font-size:14px;line-height:1.55;color:var(--ink2);margin-bottom:8px}
+.call{font:500 12.5px/1.5 var(--mono);background:#efeefd;border:1px solid rgba(74,64,224,.18);color:#3a31b8;border-radius:8px;padding:7px 10px;margin-top:6px;overflow-wrap:anywhere}
 .call::before{content:"→ ";opacity:.6}
-.ret{font:400 12px/1.6 var(--mono);color:#9c96b0;white-space:pre;overflow-x:auto;padding:8px 10px 6px}
+.ret{font:400 12px/1.6 var(--mono);color:var(--muted);white-space:pre;overflow-x:auto;padding:8px 10px 6px}
 .final .th{color:var(--night-ink)}
 .verdict{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;background:#ffe7ad;color:#3d2a00;padding:6px 12px;border-radius:999px;margin-top:4px}
 .verdict svg{width:14px;height:14px}
@@ -178,7 +175,7 @@ section{padding:104px 0}
 .tint{background:var(--paper)}
 .num{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--tool);font-weight:500}
 h2{font-weight:600;font-size:clamp(30px,3.7vw,40px);line-height:1.14;letter-spacing:-.045em;margin:14px 0 0}
-h2 span{color:var(--faint)}
+h2>span:not(.w){color:var(--faint)}
 .lead{font-size:17.5px;line-height:1.7;color:var(--ink2);max-width:660px;margin:26px 0 0}
 .lead b,.body b{font-weight:600;color:var(--ink)}
 .body{font-size:16px;color:var(--ink2);max-width:660px;margin:16px 0 0}
@@ -222,11 +219,9 @@ figure{margin:0}
 .lg b{margin-left:auto;font:500 11.5px var(--mono)}
 
 /* results (dark) */
-.dark{background:var(--night);color:var(--night-ink)}
-.dark .num{color:#f6b93b}
-.dark h2 span{color:#6f6984}
+.dark{--night:var(--paper);--night2:#fff;--night-line:var(--line);--night-ink:var(--ink);--night-muted:var(--muted);background:var(--paper);color:var(--ink)}
 .dark .pills{display:inline-flex;margin:40px 0 18px}
-.panel{background:var(--night2);border:1px solid var(--night-line);border-radius:var(--r);padding:34px;display:grid;grid-template-columns:.8fr 1.2fr;gap:44px}
+.panel{background:var(--night2);box-shadow:0 30px 60px -50px rgba(28,26,36,.35);border:1px solid var(--night-line);border-radius:var(--r);padding:34px;display:grid;grid-template-columns:.8fr 1.2fr;gap:44px}
 .panel .k{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--night-muted)}
 .panel h3{font-weight:500;font-size:22px;margin:10px 0 0;letter-spacing:-.02em}
 .big{font-weight:500;font-size:clamp(56px,6.4vw,76px);line-height:1;letter-spacing:-.05em;margin:26px 0 22px}
@@ -235,11 +230,11 @@ figure{margin:0}
 .bars .ax{display:flex;justify-content:space-between;font:400 10.5px var(--mono);color:#6f6984;margin:0 52px 8px 168px}
 .br{display:grid;grid-template-columns:156px 1fr 40px;gap:12px;align-items:center;font-size:13px;color:var(--night-muted);height:27px}
 .br .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.br .tr{height:12px;border-radius:3px;background:rgba(255,255,255,.035);position:relative}
-.br .tr i{position:absolute;inset:0 auto 0 0;width:0;border-radius:3px;background:#3f3a55;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.br .tr{height:12px;border-radius:3px;background:rgba(28,26,36,.05);position:relative}
+.br .tr i{position:absolute;inset:0 auto 0 0;width:0;border-radius:3px;background:#cdc6b8;transition:width .9s cubic-bezier(.2,.8,.2,1)}
 .br .v{font:400 12px var(--mono);text-align:right}
 .br.us{color:var(--night-ink);font-weight:500}
-.br.us .tr i{background:linear-gradient(90deg,#f0a020,#ffd97a)}
+.br.us .tr i{background:linear-gradient(90deg,#4a40e0,#8a7bf5)}
 .duo{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;margin-top:16px}
 .dcard{background:var(--night2);border:1px solid var(--night-line);border-radius:var(--r);padding:28px 30px}
 .dcard h4{font-weight:500;font-size:21px;line-height:1.3;margin:8px 0 6px;letter-spacing:-.025em}
@@ -288,9 +283,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .lb img{max-width:100%;max-height:100%;border-radius:10px;background:#fff}
 
 /* reveal */
-.js .rv{opacity:0;transform:translateY(18px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.js .rv{opacity:0;transform:translateY(30px) scale(.97);transition:opacity .7s ease var(--d,0ms),transform .9s cubic-bezier(.2,1.25,.3,1) var(--d,0ms)}
 .js .rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}.mt .new{animation:none}}
+.js .sp .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.14em;margin-bottom:-.14em}
+.js .sp .w>span{display:inline-block;transform:translateY(115%) rotate(4deg);transform-origin:left bottom;transition:transform .85s cubic-bezier(.2,1.3,.3,1) calc(var(--i)*55ms)}
+.js .sp.in .w>span{transform:none}
+.js .wordmark b{opacity:0;transform:translateY(.5em) scale(.8);transition:opacity .35s ease calc(var(--i)*45ms),transform .7s cubic-bezier(.2,1.6,.35,1) calc(var(--i)*45ms)}
+.js .wordmark.in b{opacity:1;transform:none}
+.js .hero .hv{opacity:0;transform:translateY(18px);transition:opacity .7s ease var(--d,0ms),transform .8s cubic-bezier(.2,1.2,.3,1) var(--d,0ms)}
+.js .hero.in .hv{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .rv,.js .sp .w>span,.js .wordmark b,.js .hero .hv{opacity:1;transform:none;transition:none}.mt .new{animation:none}}
 
 @media (max-width:900px){
   nav ul{display:none}
@@ -331,10 +333,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </div></nav>
 
 <header class="hero" id="top">
-  <div class="scene"><div class="mstage" id="mstage" role="img" aria-label="DynaMiner appends one row of poses per second to its kinematic table and answers a question by querying the table with tools.">
+  <div class="scene hv" style="--d:500ms"><div class="mstage" id="mstage" role="img" aria-label="DynaMiner appends one row of poses per second to its kinematic table and answers a question by querying the table with tools.">
     <div class="mrow1">
       <div class="mc stream"><div class="mlabel">Video stream</div>
-        <div class="mframe"><img src="static/ex/position_bwd_0.jpg" alt=""><img src="static/ex/position_bwd_1.jpg" alt=""><img src="static/ex/position_bwd_2.jpg" alt=""><img src="static/ex/position_bwd_3.jpg" alt=""><div class="mbox" style="left:37.81%;top:7.22%;width:16.72%;height:65.56%"></div><span class="mclock"></span></div>
+        <div class="mframe"><video muted playsinline preload="auto" poster="static/video/frlz3p.jpg" src="static/video/frlz3p.mp4"></video><div class="mbox" style="left:37.81%;top:7.22%;width:16.72%;height:65.56%"></div><span class="mclock"></span></div>
         <div class="mdots"><i></i><i></i><i></i><i></i></div></div>
       <div class="marrow"></div>
       <div class="mc"><div class="mlabel">Lightweight Kinematic Table</div>
@@ -355,22 +357,22 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     </div>
   </div></div>
   <div class="hero-layout"><div class="hero-content">
-    <h1 style="margin:0"><span class="wordmark">DynaMiner</span>
-      <span class="title">Online Dynamic Spatial Reasoning<br>by <span class="accent">Querying a Lightweight Kinematic Table</span></span></h1>
-    <div class="authors">
+    <h1 style="margin:0"><span class="wordmark" aria-label="DynaMiner"><b style="--i:0" aria-hidden="true">D</b><b style="--i:1" aria-hidden="true">y</b><b style="--i:2" aria-hidden="true">n</b><b style="--i:3" aria-hidden="true">a</b><b style="--i:4" aria-hidden="true">M</b><b style="--i:5" aria-hidden="true">i</b><b style="--i:6" aria-hidden="true">n</b><b style="--i:7" aria-hidden="true">e</b><b style="--i:8" aria-hidden="true">r</b></span>
+      <span class="title hv" style="--d:420ms">Online Dynamic Spatial Reasoning<br>by <span class="accent">Querying a Lightweight Kinematic Table</span></span></h1>
+    <div class="authors hv" style="--d:560ms">
       <div><span>Jiaqi Mao<sup>1,2,*,‡</sup></span><span>Yueru Luo<sup>1,2,*</sup></span><span>Xiaoyu Ye<sup>1,2,*</sup></span><span>Junjie Wang<sup>1</sup></span><span>Qiwei Liang<sup>3</sup></span><span>Tsung-Hui Chang<sup>1</sup></span></div>
       <div><span>Chun-Mei Feng<sup>4</sup></span><span>Bingbing Liu<sup>2</sup></span><span>Xu Yan<sup>2,†</sup></span><span>Zhen Li<sup>1,†</sup></span></div>
     </div>
-    <p class="notes" style="margin-bottom:0"><span>* Equal contribution</span><span>‡ Project lead</span><span>† Corresponding authors</span></p>
-    <p class="affil" style="margin-bottom:0"><span><sup>1</sup> CUHK-Shenzhen</span><span><sup>2</sup> Huawei Technologies Ltd.</span><span><sup>3</sup> HKUST (Guangzhou)</span><span><sup>4</sup> Tongji University</span></p>
-    <div class="logos">
+    <p class="hv notes" style="margin-bottom:0;--d:640ms"><span>* Equal contribution</span><span>‡ Project lead</span><span>† Corresponding authors</span></p>
+    <p class="hv affil" style="margin-bottom:0;--d:700ms"><span><sup>1</sup> CUHK-Shenzhen</span><span><sup>2</sup> Huawei Technologies Ltd.</span><span><sup>3</sup> HKUST (Guangzhou)</span><span><sup>4</sup> Tongji University</span></p>
+    <div class="logos hv" style="--d:780ms">
       <img src="static/logos/cuhksz.png" alt="The Chinese University of Hong Kong, Shenzhen" style="--h:32px">
       <img src="static/logos/huawei.png" alt="Huawei" style="--h:26px">
       <img src="static/logos/hkust-gz.png" alt="The Hong Kong University of Science and Technology (Guangzhou)" style="--h:36px">
       <img src="static/logos/tongji.png" alt="Tongji University" style="--h:42px">
     </div>
     <!-- TODO: put the real links in href, set aria-disabled="false" and delete the <em> tags. -->
-    <div class="btns">
+    <div class="btns hv" style="--d:880ms">
       <a class="btn paper" href="#" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span>arXiv</span><em>soon</em></a>
       <a class="btn code" href="#" aria-disabled="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.3 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg><span>Code</span><em>soon</em></a>
       <a class="btn data" href="#" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.66 3.13 3 7 3s7-1.34 7-3V6M5 12v6c0 1.66 3.13 3 7 3s7-1.34 7-3v-6"/></svg><span>OnDyn-Bench</span><em>soon</em></a>
@@ -384,7 +386,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <div class="num">01 / Idea</div>
       <h2>Store the states.<br><span>Query the dynamics.</span></h2>
       <p class="lead">An agent that perceives the world as a video stream must reason, at any moment, about how the objects around it and the agent itself move.</p>
-      <p class="body">Streaming models keep a long stream in memory, but for events or static space. Dynamic spatial models capture such motion, but only offline on a complete clip. Online, complex dynamics resist compression, and the dynamics needed at any moment are drowned in an ever-growing memory.</p>
       <p class="body">DynaMiner records <b>only the states</b> of a stream and derives <b>the dynamics it needs</b> by querying them.</p>
     </div>
     <figure class="fig rv">
@@ -397,7 +398,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <section id="method" class="tint"><div class="wrap">
   <div class="head rv">
     <div class="num">02 / Method</div>
-    <h2>One row per second.<br><span>Seven tools to read it.</span></h2>
+    <h2>Build the table online.<br><span>Query it on demand.</span></h2>
     <p class="lead">Two components run at the same time. Perception modules append rows to the table in the background, and the VLM queries the rows written so far whenever a question arrives.</p>
   </div>
   <figure class="fig rv">
@@ -461,8 +462,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     </div>
     <div class="demo-grid">
       <div>
-        <div class="stage" id="stage"><div class="clock" id="clock"></div></div>
-        <div class="strip" id="strip"></div>
+        <div class="stage" id="stage"><video id="vid" muted playsinline preload="metadata"></video><div class="clock" id="clock"></div><div class="speed">3× speed</div><div class="vbar"><i id="vbar"></i></div></div>
         <div class="qa">
           <div class="tag" id="qtag"></div>
           <p id="qtext"></p>
@@ -474,7 +474,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <div class="console-b" id="con"></div>
       </div>
     </div>
-    <div class="demo-foot">Boxes are drawn for illustration only: the model receives clean frames and locates each object by the coordinates in the question. Lengths in the table have no metric unit.</div>
+    <div class="demo-foot">Boxes are drawn for illustration only: the model receives clean frames and locates each object by the coordinates in the question. Lengths in the table have no metric unit. Each video plays at 3× speed and stops at the query time.</div>
   </div>
 </div></section>
 
@@ -503,14 +503,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <h4>Accuracy holds as the stream grows to one hour.</h4>
       <p>We prepend 1, 10 and 60 minutes of other videos to each video of OnDyn-Bench and keep the questions unchanged. StreamForest and Stream3D-VLM are fine-tuned on our first-stage training data.</p>
       <svg viewBox="0 0 520 180" width="100%" role="img" aria-label="Accuracy against prepended video length">
-        <g font-family="JetBrains Mono, monospace" font-size="10" fill="#6f6984"><g stroke="#302b40" stroke-width="1"><line x1="44" y1="20" x2="500" y2="20"/><line x1="44" y1="50" x2="500" y2="50"/><line x1="44" y1="80" x2="500" y2="80"/><line x1="44" y1="110" x2="500" y2="110"/><line x1="44" y1="140" x2="500" y2="140"/></g><text x="34" y="23" text-anchor="end">75</text><text x="34" y="53" text-anchor="end">70</text><text x="34" y="83" text-anchor="end">65</text><text x="34" y="113" text-anchor="end">60</text><text x="34" y="143" text-anchor="end">55</text><text x="70" y="172" text-anchor="middle">Original</text><text x="207" y="172" text-anchor="middle">+1 min</text><text x="343" y="172" text-anchor="middle">+10 min</text><text x="480" y="172" text-anchor="middle">+60 min</text></g>
-        <polyline fill="none" stroke="#746e8c" stroke-width="2" points="70,90.8 207,126.2 343,131.6 480,138.2"/>
-        <polyline fill="none" stroke="#a59fc0" stroke-width="2" stroke-dasharray="5 4" points="70,68.0 207,87.2 343,101.6 480,107.0"/>
-        <polyline fill="none" stroke="#f6b93b" stroke-width="2.6" points="70,41.0 207,40.4 343,39.2 480,42.2"/>
-        <g fill="#1e1b28" stroke-width="2"><g stroke="#746e8c"><circle cx="70" cy="90.8" r="3.4"/><circle cx="207" cy="126.2" r="3.4"/><circle cx="343" cy="131.6" r="3.4"/><circle cx="480" cy="138.2" r="3.4"/></g><g stroke="#a59fc0"><circle cx="70" cy="68.0" r="3.4"/><circle cx="207" cy="87.2" r="3.4"/><circle cx="343" cy="101.6" r="3.4"/><circle cx="480" cy="107.0" r="3.4"/></g><g stroke="#f6b93b"><circle cx="70" cy="41.0" r="3.8"/><circle cx="207" cy="40.4" r="3.8"/><circle cx="343" cy="39.2" r="3.8"/><circle cx="480" cy="42.2" r="3.8"/></g></g>
-        <g font-family="JetBrains Mono, monospace" font-size="10.5"><g fill="#f5f1e8"><text x="70" y="31.0" text-anchor="middle">71.5</text><text x="207" y="30.4" text-anchor="middle">71.6</text><text x="343" y="29.2" text-anchor="middle">71.8</text><text x="480" y="32.2" text-anchor="middle">71.3</text></g><g fill="#a59fc0"><text x="70" y="59.0" text-anchor="middle">67.0</text><text x="207" y="78.2" text-anchor="middle">63.8</text><text x="343" y="92.6" text-anchor="middle">61.4</text><text x="480" y="98.0" text-anchor="middle">60.5</text></g><g fill="#746e8c"><text x="70" y="107.8" text-anchor="middle">63.2</text><text x="207" y="143.2" text-anchor="middle">57.3</text><text x="343" y="148.6" text-anchor="middle">56.4</text><text x="480" y="155.2" text-anchor="middle">55.3</text></g></g>
+        <g font-family="JetBrains Mono, monospace" font-size="10" fill="#6f6984"><g stroke="#e9e3d8" stroke-width="1"><line x1="44" y1="20" x2="500" y2="20"/><line x1="44" y1="50" x2="500" y2="50"/><line x1="44" y1="80" x2="500" y2="80"/><line x1="44" y1="110" x2="500" y2="110"/><line x1="44" y1="140" x2="500" y2="140"/></g><text x="34" y="23" text-anchor="end">75</text><text x="34" y="53" text-anchor="end">70</text><text x="34" y="83" text-anchor="end">65</text><text x="34" y="113" text-anchor="end">60</text><text x="34" y="143" text-anchor="end">55</text><text x="70" y="172" text-anchor="middle">Original</text><text x="207" y="172" text-anchor="middle">+1 min</text><text x="343" y="172" text-anchor="middle">+10 min</text><text x="480" y="172" text-anchor="middle">+60 min</text></g>
+        <polyline fill="none" stroke="#bdb7c9" stroke-width="2" points="70,90.8 207,126.2 343,131.6 480,138.2"/>
+        <polyline fill="none" stroke="#8f899f" stroke-width="2" stroke-dasharray="5 4" points="70,68.0 207,87.2 343,101.6 480,107.0"/>
+        <polyline fill="none" stroke="#4a40e0" stroke-width="2.6" points="70,41.0 207,40.4 343,39.2 480,42.2"/>
+        <g fill="#ffffff" stroke-width="2"><g stroke="#bdb7c9"><circle cx="70" cy="90.8" r="3.4"/><circle cx="207" cy="126.2" r="3.4"/><circle cx="343" cy="131.6" r="3.4"/><circle cx="480" cy="138.2" r="3.4"/></g><g stroke="#8f899f"><circle cx="70" cy="68.0" r="3.4"/><circle cx="207" cy="87.2" r="3.4"/><circle cx="343" cy="101.6" r="3.4"/><circle cx="480" cy="107.0" r="3.4"/></g><g stroke="#4a40e0"><circle cx="70" cy="41.0" r="3.8"/><circle cx="207" cy="40.4" r="3.8"/><circle cx="343" cy="39.2" r="3.8"/><circle cx="480" cy="42.2" r="3.8"/></g></g>
+        <g font-family="JetBrains Mono, monospace" font-size="10.5"><g fill="#1c1a24"><text x="70" y="31.0" text-anchor="middle">71.5</text><text x="207" y="30.4" text-anchor="middle">71.6</text><text x="343" y="29.2" text-anchor="middle">71.8</text><text x="480" y="32.2" text-anchor="middle">71.3</text></g><g fill="#8f899f"><text x="70" y="59.0" text-anchor="middle">67.0</text><text x="207" y="78.2" text-anchor="middle">63.8</text><text x="343" y="92.6" text-anchor="middle">61.4</text><text x="480" y="98.0" text-anchor="middle">60.5</text></g><g fill="#bdb7c9"><text x="70" y="107.8" text-anchor="middle">63.2</text><text x="207" y="143.2" text-anchor="middle">57.3</text><text x="343" y="148.6" text-anchor="middle">56.4</text><text x="480" y="155.2" text-anchor="middle">55.3</text></g></g>
       </svg>
-      <div class="legend"><span><i style="background:#f6b93b"></i>DynaMiner</span><span><i style="background:#a59fc0"></i>StreamForest</span><span><i style="background:#746e8c"></i>Stream3D-VLM</span></div>
+      <div class="legend"><span><i style="background:#4a40e0"></i>DynaMiner</span><span><i style="background:#8f899f"></i>StreamForest</span><span><i style="background:#bdb7c9"></i>Stream3D-VLM</span></div>
     </div>
     <div class="dcard rv">
       <div class="k" style="font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--night-muted)">Efficiency</div>
@@ -602,51 +602,58 @@ const esc=s=>s.replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m]));
 /* ---------- hero: method in motion ---------- */
 (function(){
   const st=$('#mstage'); if(!st) return;
-  const imgs=[...st.querySelectorAll('.mframe img')], dots=[...st.querySelectorAll('.mdots i')], clock=st.querySelector('.mclock'), box=st.querySelector('.mbox');
-  const labels=['19.5 s ago','13 s ago','6.5 s ago','now'];
+  const v=st.querySelector('video'), dots=[...st.querySelectorAll('.mdots i')], clock=st.querySelector('.mclock'), box=st.querySelector('.mbox');
   const rows=k=>st.querySelectorAll('.mgrid .k'+k), steps=[1,2,3].map(n=>st.querySelector('.s'+n));
   const cells=sel=>st.querySelectorAll('.mgrid '+sel);
-  let T=[];
+  const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let T=[], asked=false;
   const at=(ms,f)=>T.push(setTimeout(f,ms));
-  function frame(i){imgs.forEach((m,j)=>m.classList.toggle('on',j===i));dots.forEach((d,j)=>d.classList.toggle('on',j<=i));clock.textContent=labels[i];box.classList.toggle('on',i===3);rows(i).forEach(e=>e.classList.add('on'));}
-  function reset(){T.forEach(clearTimeout);T=[];st.querySelectorAll('.r').forEach(e=>e.classList.remove('on'));st.querySelectorAll('.hl').forEach(e=>e.classList.remove('hl'));steps.forEach(e=>e.classList.remove('on'));}
-  function final(){reset();[0,1,2,3].forEach(frame);steps.forEach(e=>e.classList.add('on'));cells('.cell.k3.o').forEach(e=>e.classList.add('hl'));}
-  function play(){
-    reset(); frame(0);
-    at(1100,()=>frame(1)); at(2200,()=>frame(2)); at(3300,()=>frame(3));
-    at(4600,()=>{steps[0].classList.add('on');cells('.cell.o.k3').forEach(e=>e.classList.add('hl'));});
-    at(6400,()=>{steps[1].classList.add('on');cells('.cell').forEach(e=>e.classList.add('hl'));});
-    at(8400,()=>{steps[2].classList.add('on');st.querySelectorAll('.hl').forEach(e=>e.classList.remove('hl'));});
-    at(13000,play);
+  function progress(f){
+    const k=Math.min(3,Math.floor(f*3+1e-6));
+    dots.forEach((d,j)=>d.classList.toggle('on',j<=k));
+    for(let r=0;r<=k;r++) rows(r).forEach(e=>e.classList.add('on'));
   }
-  if(matchMedia('(prefers-reduced-motion:reduce)').matches) final(); else play();
+  function ask(){
+    if(asked) return; asked=true;
+    progress(1); clock.textContent='t = 20 s · question'; box.classList.add('on');
+    at(900,()=>{steps[0].classList.add('on');cells('.cell.o.k3').forEach(e=>e.classList.add('hl'));});
+    at(2700,()=>{steps[1].classList.add('on');cells('.cell').forEach(e=>e.classList.add('hl'));});
+    at(4700,()=>{steps[2].classList.add('on');st.querySelectorAll('.hl').forEach(e=>e.classList.remove('hl'));});
+    if(!still) at(9500,play);
+  }
+  function play(){
+    T.forEach(clearTimeout); T=[]; asked=false;
+    st.querySelectorAll('.r').forEach(e=>e.classList.remove('on'));
+    st.querySelectorAll('.hl').forEach(e=>e.classList.remove('hl'));
+    steps.forEach(e=>e.classList.remove('on')); box.classList.remove('on'); progress(0);
+    try{ v.currentTime=0; v.playbackRate=3; }catch(e){}
+    const pr=v.play(); if(pr&&pr.catch) pr.catch(()=>{ at(600,()=>progress(.34)); at(1200,()=>progress(.67)); at(1800,ask); });
+  }
+  v.addEventListener('timeupdate',()=>{ if(asked||!v.duration) return; clock.textContent='t = '+Math.round(v.currentTime)+' s'; progress(v.currentTime/v.duration); });
+  v.addEventListener('ended',ask);
+  if(still){ v.addEventListener('loadedmetadata',()=>{try{v.currentTime=v.duration}catch(e){}}); ask(); } else play();
 })();
 
-/* ---------- demo: real chains ---------- */
+/* ---------- demo: real chains on video ---------- */
 (function(){
   const C=window.CHAINS||[]; if(!C.length) return;
   const SHORT={'Distance':'Distance','Relative Direction':'Direction','Speed Comparison':'Speed','Position':'Position','Orientation':'Orientation'};
-  const pills=$('#expills'), stage=$('#stage'), strip=$('#strip'), con=$('#con');
-  let timers=[], cur=0;
+  const pills=$('#expills'), stage=$('#stage'), con=$('#con'), v=$('#vid'), bar=$('#vbar'), clock=$('#clock');
+  let timers=[], cur=0, asked=false;
   const later=(f,ms)=>timers.push(setTimeout(f,ms));
-  C.forEach((c,i)=>{const b=el('button','pill',SHORT[c.quantity]+' · '+(c.mode==='Backward'?'past':'future'));b.onclick=()=>show(i);pills.appendChild(b);});
-  function setFrame(i){
-    stage.querySelectorAll('img').forEach((m,j)=>m.classList.toggle('on',j===i));
-    strip.querySelectorAll('button').forEach((m,j)=>m.classList.toggle('on',j===i));
-    const c=C[cur], last=i===c.frames.length-1;
-    $('#clock').textContent = last ? 't = '+c.t+' s · query time' : c.frames[i].label+' before the query';
-    stage.querySelectorAll('.box').forEach(b=>b.classList.toggle('on',last));
+  C.forEach((c,i)=>{const b=el('button','pill',SHORT[c.quantity]+' · '+(c.mode==='Backward'?'past':'future'));b.onclick=()=>show(i,true);pills.appendChild(b);});
+  function ask(){
+    if(asked) return; asked=true; const c=C[cur];
+    bar.style.width='100%'; clock.textContent='t = '+c.t+' s · question arrives';
+    stage.querySelectorAll('.box').forEach(b=>b.classList.add('on'));
+    const steps=[...con.querySelectorAll('.step')]; let t=500;
+    steps.forEach(s=>{ later(()=>{s.classList.add('on'); con.scrollTo({top:s.offsetTop-60,behavior:'smooth'});},t); t+=1500; });
+    later(()=>{[...$('#opts').children].forEach(o=>{ if(o.textContent.startsWith(c.gt+'.')) o.classList.add('hit'); });},t-1100);
   }
-  function show(i){
-    timers.forEach(clearTimeout); timers=[]; cur=i; const c=C[i];
+  function show(i,autoplay){
+    timers.forEach(clearTimeout); timers=[]; cur=i; asked=false; const c=C[i];
     [...pills.children].forEach((b,j)=>b.classList.toggle('on',j===i));
-    stage.querySelectorAll('img,.box').forEach(e=>e.remove()); strip.innerHTML='';
-    c.frames.forEach((f,j)=>{
-      const im=el('img'); im.src=f.src; im.alt=''; stage.insertBefore(im,stage.firstChild);
-      const b=el('button','',`<img src="${f.src}" alt=""><span>${f.label}</span>`); b.onclick=()=>setFrame(j); strip.appendChild(b);
-    });
-    // insertBefore reverses the order; restore it
-    [...stage.querySelectorAll('img')].reverse().forEach(im=>stage.insertBefore(im,$('#clock')));
+    stage.querySelectorAll('.box').forEach(e=>e.remove());
     c.boxes.forEach((bx,j)=>{
       const d=el('div','box'+(j?' b2':''),`<b>${j?'B':'A'}</b>`);
       d.style.cssText=`left:${bx[0]/6.4}%;top:${bx[1]/3.6}%;width:${(bx[2]-bx[0])/6.4}%;height:${(bx[3]-bx[1])/3.6}%`;
@@ -656,28 +663,23 @@ const esc=s=>s.replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m]));
     let k=0; $('#qtext').innerHTML=esc(c.question).replace(/\[\d+, \d+, \d+, \d+\]/g,m=>`<code class="${k++?'c2':''}">${m}</code>`);
     const opts=$('#opts'); opts.innerHTML=''; c.options.forEach(o=>opts.appendChild(el('span','opt',esc(o))));
     con.innerHTML='';
-    const steps=[];
-    c.rounds.forEach((r,j)=>{
-      const s=el('div','step',`<div class="rn">ROUND ${j+1} · QUERY</div><div class="th">${esc(r.thought)}</div>`+
-        r.calls.map(x=>`<div class="call">${esc(x)}</div>`).join('')+`<div class="ret">${esc(r.results.join('\n'))}</div>`);
-      con.appendChild(s); steps.push(s);
-    });
-    const f=el('div','step final',`<div class="rn">ROUND ${c.rounds.length+1} · ANSWER</div><div class="th">${esc(c.final)}</div>
-      <div class="verdict"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Answers ${c.answer} · matches the ground truth</div>`);
-    con.appendChild(f); steps.push(f);
-    con.scrollTop=0;
-    setFrame(0);
-    const n=c.frames.length;
-    for(let j=1;j<n;j++) later(()=>setFrame(j),j*800);
-    let t=n*800+200;
-    steps.forEach((s,j)=>{ later(()=>{s.classList.add('on'); con.scrollTo({top:s.offsetTop-60,behavior:'smooth'});},t); t+=1500; });
-    later(()=>{[...opts.children].forEach(o=>{ if(o.textContent.startsWith(c.gt+'.')) o.classList.add('hit'); });},t-1100);
+    c.rounds.forEach((r,j)=>con.appendChild(el('div','step',`<div class="rn">ROUND ${j+1} · QUERY</div><div class="th">${esc(r.thought)}</div>`+
+        r.calls.map(x=>`<div class="call">${esc(x)}</div>`).join('')+`<div class="ret">${esc(r.results.join('\n'))}</div>`)));
+    con.appendChild(el('div','step final',`<div class="rn">ROUND ${c.rounds.length+1} · ANSWER</div><div class="th">${esc(c.final)}</div>
+      <div class="verdict"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Answers ${c.answer} · matches the ground truth</div>`));
+    con.scrollTop=0; bar.style.width='0'; clock.textContent='t = 0 s';
+    v.poster=c.poster; if(v.getAttribute('src')!==c.video){ v.src=c.video; v.load(); }
+    if(!autoplay) return;
+    try{ v.currentTime=0; }catch(e){}
+    v.playbackRate=3;
+    const pr=v.play(); if(pr&&pr.catch) pr.catch(()=>later(ask,400));
   }
-  $('#replay').onclick=()=>show(cur);
-  let started=false;
-  new IntersectionObserver((es,ob)=>{ if(es[0].isIntersecting&&!started){started=true;show(6<C.length?6:0);ob.disconnect();} },{threshold:.25}).observe($('#demo'));
-  // render the first state immediately so the panel is never empty
-  show(6<C.length?6:0); timers.forEach(clearTimeout); timers=[]; con.querySelectorAll('.step').forEach(s=>s.classList.remove('on'));
+  v.addEventListener('loadedmetadata',()=>{v.playbackRate=3});
+  v.addEventListener('timeupdate',()=>{ if(asked||!v.duration) return; bar.style.width=(100*v.currentTime/v.duration)+'%'; clock.textContent='t = '+v.currentTime.toFixed(0)+' s'; });
+  v.addEventListener('ended',ask);
+  $('#replay').onclick=()=>show(cur,true);
+  show(0,false);
+  new IntersectionObserver((es,ob)=>{ if(es[0].isIntersecting){ show(cur,true); ob.disconnect(); } },{threshold:.3}).observe($('#demo'));
 })();
 
 /* ---------- results ---------- */
@@ -697,7 +699,7 @@ const esc=s=>s.replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m]));
   function show(i){
     const r=R[i];
     [...pills.children].forEach((b,j)=>b.classList.toggle('on',j===i));
-    $('#rk').textContent=r.k; $('#rname').textContent=r.name; $('#rbig').innerHTML=r.v+'<sup>%</sup>'; $('#rdesc').textContent=r.d;
+    $('#rk').textContent=r.k; $('#rname').textContent=r.name; $('#rbig').innerHTML='<span data-count="'+r.v+'">'+r.v+'</span><sup>%</sup>'; $('#rdesc').textContent=r.d; if(window.countUp&&$('#results .panel').classList.contains('in')) countUp($('#rbig span'));
     bars.innerHTML=r.rows.map(x=>`<div class="br${x[2]?' us':''}"><div class="n" title="${x[0]}">${x[0]}</div><div class="tr"><i data-w="${x[1]}"></i></div><div class="v">${x[1].toFixed(1)}</div></div>`).join('');
     requestAnimationFrame(()=>requestAnimationFrame(()=>bars.querySelectorAll('i').forEach(e=>e.style.width=e.dataset.w+'%')));
   }
@@ -725,8 +727,43 @@ document.querySelectorAll('.pic img').forEach(im=>im.parentElement.addEventListe
 $('#lb').onclick=function(){this.classList.remove('on')};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#lb').classList.remove('on')});
 $('#copy').onclick=function(){navigator.clipboard.writeText($('#bibtex').textContent).then(()=>{this.textContent='Copied';setTimeout(()=>this.textContent='Copy',1600);});};
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.08,rootMargin:'0px 0px -40px 0px'});
-document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+/* scroll reveal: headings rise word by word, blocks spring in, numbers count up */
+function countUp(e){
+  const raw=e.dataset.count, m=raw.match(/^([\d,.]+)(.*)$/); if(!m) return;
+  const target=parseFloat(m[1].replace(/,/g,'')), dec=(m[1].split('.')[1]||'').length, comma=m[1].includes(','), t0=performance.now(), dur=1100;
+  (function tick(now){
+    const p=Math.min(1,(now-t0)/dur), x=target*(1-Math.pow(1-p,3));
+    let txt=x.toFixed(dec); if(comma) txt=Number(txt).toLocaleString('en-US');
+    e.textContent=txt+m[2]; if(p<1) requestAnimationFrame(tick);
+  })(t0);
+}
+window.countUp=countUp;
+(function(){
+  const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  document.querySelectorAll('h2').forEach(h=>{
+    let n=0;
+    [...h.childNodes].forEach(function wrap(node){
+      if(node.nodeType===3){
+        const f=document.createDocumentFragment();
+        node.textContent.split(/(\s+)/).forEach(t=>{
+          if(!t) return; if(/^\s+$/.test(t)){f.appendChild(document.createTextNode(' '));return;}
+          const w=el('span','w'); const i=el('span'); i.textContent=t; i.style.setProperty('--i',n++); w.appendChild(i); f.appendChild(w);
+        });
+        node.replaceWith(f);
+      } else if(node.nodeType===1 && node.tagName!=='BR'){ [...node.childNodes].forEach(wrap); }
+    });
+    h.classList.add('sp');
+    const par=h.parentElement;
+    if(par.classList.contains('rv')){ par.classList.remove('rv','in'); let d=0; [...par.children].forEach(c=>{ if(c!==h){ c.classList.add('rv'); c.style.setProperty('--d',(d+=90)+'ms'); } }); }
+  });
+  document.querySelectorAll('.trio,.statrow,.duo,.tiles,.matrix').forEach(g=>[...g.children].forEach((c,i)=>{ if(c.classList.contains('rv')||g.classList.contains('statrow')||g.classList.contains('tiles')){ c.classList.add('rv'); c.style.setProperty('--d',(i*110)+'ms'); } }));
+  document.querySelectorAll('.statrow').forEach(g=>g.classList.remove('rv'));
+  document.querySelectorAll('.statrow b').forEach(b=>{b.dataset.count=b.textContent.trim();});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return; e.target.classList.add('in'); io.unobserve(e.target);
+    if(!still) e.target.querySelectorAll('[data-count]').forEach(countUp); }),{threshold:.12,rootMargin:'0px 0px -60px 0px'});
+  document.querySelectorAll('.rv,.sp').forEach(e=>io.observe(e));
+  setTimeout(()=>{ $('.hero').classList.add('in'); $('.wordmark').classList.add('in'); },80);
+})();
 const links=[...document.querySelectorAll('nav ul a')], secs=links.map(a=>document.querySelector(a.getAttribute('href')));
 function spy(){
   $('#nav').classList.toggle('stuck',scrollY>8);
